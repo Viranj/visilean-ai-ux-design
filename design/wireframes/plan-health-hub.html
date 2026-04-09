@@ -4,26 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VisiLean — Plan Health Hub</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   /* ===== WIREFRAME NAV BAR ===== */
   .wf-nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
     background: #1e293b; height: 44px; display: flex; align-items: center;
-    padding: 0 20px; gap: 4px; font-family: 'Inter', sans-serif;
+    padding: 0 20px; gap: 4px; font-family: 'DM Sans', sans-serif;
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
   }
-  .wf-nav-label {
-    font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.4);
-    text-transform: uppercase; letter-spacing: 0.5px; margin-right: 12px;
-    white-space: nowrap;
-  }
-  .wf-nav a {
-    display: flex; align-items: center; gap: 6px; padding: 6px 14px;
-    border-radius: 8px; font-size: 12px; font-weight: 500;
-    color: rgba(255,255,255,0.65); text-decoration: none;
-    transition: all 0.15s; white-space: nowrap;
-  }
+  .wf-nav-label { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.5px; margin-right: 12px; white-space: nowrap; }
+  .wf-nav a { display: flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.65); text-decoration: none; transition: all 0.15s; white-space: nowrap; }
   .wf-nav a:hover { background: rgba(255,255,255,0.1); color: white; }
   .wf-nav a.active { background: #1a8cd8; color: white; font-weight: 600; }
   .wf-nav a svg { width: 14px; height: 14px; flex-shrink: 0; }
@@ -32,38 +23,40 @@
 
   :root {
     --primary: #1a8cd8;
-    --primary-light: #e8f4fd;
+    --primary-light: #eaf2fb;
     --primary-dark: #1574b5;
-    --bg: #f8fafc;
+    --bg: #f5f7fb;
     --white: #ffffff;
-    --text: #1e293b;
-    --text-secondary: #64748b;
-    --text-muted: #94a3b8;
-    --border: #e2e8f0;
-    --border-light: #f1f5f9;
-    --green: #22c55e;
-    --green-light: #f0fdf4;
-    --green-bg: #dcfce7;
-    --amber: #f59e0b;
-    --amber-light: #fffbeb;
-    --amber-bg: #fef3c7;
-    --red: #ef4444;
-    --red-light: #fef2f2;
-    --red-bg: #fecaca;
-    --blue: #3b82f6;
-    --blue-light: #eff6ff;
+    --text: #1a2332;
+    --text-secondary: #556a82;
+    --text-muted: #8899ac;
+    --border: #d8e0ec;
+    --border-light: #eaeff6;
+    --green: #1a9a5a;
+    --green-light: #eef8f2;
+    --green-bg: #d4edda;
+    --amber: #c87f0a;
+    --amber-light: #fdf5e6;
+    --amber-bg: #fce8c3;
+    --red: #c53030;
+    --red-light: #fdf0f0;
+    --red-bg: #f8d7d7;
+    --blue: #2b6cb0;
+    --blue-light: #ebf4ff;
+    --violet: #6b46c1;
+    --violet-light: #f3eefb;
+    --pink: #b83280;
+    --pink-light: #fceef5;
+    --teal: #0e7c6b;
+    --teal-light: #edf8f6;
     --sidebar-width: 220px;
-    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
-    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
-    --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.04);
-    --radius: 12px;
-    --radius-sm: 8px;
-    --radius-xs: 6px;
+    --radius: 10px;
+    --radius-sm: 6px;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     background: var(--bg);
     color: var(--text);
     display: flex;
@@ -73,953 +66,260 @@
 
   /* ===== SIDEBAR ===== */
   .sidebar {
-    width: var(--sidebar-width);
-    background: var(--white);
-    border-right: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    z-index: 100;
-    overflow-y: auto;
+    width: var(--sidebar-width); background: var(--white); border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; position: fixed; top: 44px; left: 0; bottom: 0; z-index: 100; overflow-y: auto;
   }
-
-  .sidebar-brand {
-    padding: 16px 16px 12px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    border-bottom: 1px solid var(--border-light);
-  }
-
-  .sidebar-brand-logo {
-    width: 32px;
-    height: 32px;
-    background: var(--primary);
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-weight: 700;
-    font-size: 14px;
-  }
-
-  .sidebar-brand-text {
-    font-size: 13px;
-    color: var(--text-secondary);
-    font-weight: 500;
-  }
-
-  .sidebar-section-label {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--primary);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    padding: 16px 16px 8px;
-  }
-
-  .sidebar-nav {
-    padding: 4px 8px;
-    flex: 1;
-  }
-
+  .sidebar-brand { padding: 16px 16px 12px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border-light); }
+  .sidebar-brand-logo { width: 32px; height: 32px; background: var(--primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 14px; }
+  .sidebar-brand-text { font-size: 13px; color: var(--text-secondary); font-weight: 500; }
+  .sidebar-section-label { font-size: 10px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.8px; padding: 16px 16px 8px; }
+  .sidebar-nav { padding: 4px 8px; flex: 1; }
   .sidebar-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 12px;
-    border-radius: var(--radius-xs);
-    font-size: 13px;
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition: all 0.15s;
-    text-decoration: none;
-    position: relative;
+    display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: var(--radius-sm);
+    font-size: 13px; color: var(--text-secondary); cursor: pointer; transition: all 0.15s; text-decoration: none; position: relative;
   }
-
-  .sidebar-item:hover {
-    background: var(--border-light);
-    color: var(--text);
-  }
-
-  .sidebar-item.active {
-    background: var(--primary);
-    color: white;
-  }
-
-  .sidebar-item svg {
-    width: 18px;
-    height: 18px;
-    flex-shrink: 0;
-  }
-
+  .sidebar-item:hover { background: var(--border-light); color: var(--text); }
+  .sidebar-item.active { background: var(--primary); color: white; }
+  .sidebar-item svg { width: 18px; height: 18px; flex-shrink: 0; }
   .sidebar-item.active svg { color: white; }
-
-  .sidebar-divider {
-    height: 1px;
-    background: var(--border);
-    margin: 8px 16px;
+  .sidebar-divider { height: 1px; background: var(--border); margin: 8px 16px; }
+  .sidebar-item .health-dot {
+    width: 8px; height: 8px; border-radius: 50%; position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
   }
-
-  /* AI Hub nav item special styling */
-  .sidebar-item.ai-hub {
-    position: relative;
-  }
-
-  .sidebar-item.ai-hub .health-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--amber);
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
-  }
-
-  .sidebar-item.ai-hub.active .health-dot {
-    box-shadow: 0 0 0 3px rgba(255,255,255,0.3);
-  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+  .health-dot { animation: pulse 2s infinite; }
 
   /* ===== HEADER ===== */
   .header {
-    height: 52px;
-    background: var(--white);
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 24px;
-    position: sticky;
-    top: 0;
-    z-index: 50;
+    height: 50px; background: var(--white); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 24px;
+    position: sticky; top: 44px; z-index: 50;
   }
-
-  .header-left {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-
-  .header-date {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    color: var(--text-secondary);
-  }
-
+  .header-left { display: flex; align-items: center; gap: 16px; }
+  .header-date { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); }
   .header-date svg { width: 16px; height: 16px; color: var(--text-muted); }
-
-  .header-filter {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    font-size: 13px;
-    color: var(--text-muted);
-    cursor: pointer;
-  }
-
-  .header-right {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .header-btn {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-xs);
-    background: var(--white);
-    font-size: 12px;
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-
+  .header-filter { display: flex; align-items: center; gap: 8px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 20px; font-size: 13px; color: var(--text-muted); cursor: pointer; }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .header-btn { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--white); font-size: 12px; color: var(--text-secondary); cursor: pointer; transition: all 0.15s; }
   .header-btn:hover { border-color: var(--primary); color: var(--primary); }
   .header-btn svg { width: 14px; height: 14px; }
 
-  /* ===== MAIN CONTENT ===== */
-  .main {
-    margin-left: var(--sidebar-width);
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
+  /* ===== MAIN ===== */
+  .main { margin-left: var(--sidebar-width); flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+  .content { padding: 24px; flex: 1; max-width: 1280px; margin: 0 auto; width: 100%; }
+
+  /* ===== STATUS-AWARE HEADER (replaces static hero) ===== */
+  .status-header {
+    display: flex; align-items: stretch; gap: 20px; margin-bottom: 24px;
   }
 
-  .content {
-    padding: 24px;
-    flex: 1;
-    max-width: 1280px;
-    margin: 0 auto;
-    width: 100%;
+  .status-main {
+    flex: 1; background: var(--amber-light); border: 1px solid rgba(200,127,10,0.15);
+    border-radius: var(--radius); padding: 24px 28px; position: relative; overflow: hidden;
   }
 
-  /* ===== PAGE HEADER ===== */
-  .page-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 24px;
+  .status-main::before {
+    content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 4px;
+    background: var(--amber); border-radius: var(--radius) 0 0 var(--radius);
   }
 
-  .page-header-left {
-    display: flex;
-    align-items: center;
+  .status-label {
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px;
+    color: var(--amber); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+  }
+  .status-label svg { width: 14px; height: 14px; }
+
+  .status-title {
+    font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; margin-bottom: 6px;
+  }
+
+  .status-subtitle {
+    font-size: 14px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px;
+  }
+
+  .status-meta {
+    display: flex; align-items: center; gap: 20px; font-size: 12px; color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+  .status-meta-item { display: flex; align-items: center; gap: 5px; }
+  .status-meta-item svg { width: 13px; height: 13px; }
+
+  .status-actions { display: flex; gap: 10px; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px;
+    border-radius: var(--radius-sm); font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; border: none; text-decoration: none;
+    font-family: inherit;
+  }
+  .btn svg { width: 16px; height: 16px; }
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+  .btn-secondary { background: var(--white); color: var(--text-secondary); border: 1px solid var(--border); }
+  .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+  .btn-subtitle { font-size: 10px; font-weight: 400; opacity: 0.7; display: block; margin-top: 2px; }
+
+  /* Score timeline (right side of status header) */
+  .status-timeline {
+    width: 280px; background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column;
+    flex-shrink: 0;
+  }
+
+  .timeline-title { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 12px; }
+
+  .timeline-score-row {
+    display: flex; align-items: baseline; gap: 10px; margin-bottom: 16px;
+  }
+  .timeline-score-big { font-size: 36px; font-weight: 700; color: var(--amber); line-height: 1; letter-spacing: -1px; }
+  .timeline-score-label { font-size: 13px; color: var(--text-muted); }
+  .timeline-change { font-size: 12px; font-weight: 600; color: var(--green); display: flex; align-items: center; gap: 3px; }
+  .timeline-change svg { width: 14px; height: 14px; }
+
+  /* CSS-only area chart */
+  .timeline-chart {
+    flex: 1; display: flex; align-items: flex-end; gap: 2px; padding-top: 8px;
+    border-top: 1px solid var(--border-light);
+  }
+  .chart-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .chart-bar {
+    width: 100%; border-radius: 3px 3px 0 0; transition: height 0.5s ease-out;
+    min-height: 4px;
+  }
+  .chart-label { font-size: 9px; color: var(--text-muted); }
+
+  /* ===== ASYMMETRIC MODULE LAYOUT ===== */
+  .module-section { margin-bottom: 24px; }
+  .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .section-title { font-size: 14px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 8px; }
+  .section-title svg { width: 16px; height: 16px; color: var(--text-muted); }
+  .section-link { font-size: 12px; color: var(--primary); cursor: pointer; font-weight: 500; }
+  .section-link:hover { text-decoration: underline; }
+
+  .module-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
     gap: 12px;
   }
 
-  .page-header-icon {
-    width: 40px;
-    height: 40px;
-    background: var(--primary-light);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--primary);
-  }
-
-  .page-header-icon svg { width: 22px; height: 22px; }
-
-  .page-title {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--text);
-    letter-spacing: -0.3px;
-  }
-
-  .page-subtitle {
-    font-size: 13px;
-    color: var(--text-muted);
-    margin-top: 2px;
-  }
-
-  .page-header-actions {
-    display: flex;
-    gap: 8px;
-  }
-
-  /* ===== HERO SCORE ===== */
-  .hero-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 32px;
-    margin-bottom: 20px;
-    box-shadow: var(--shadow-sm);
-    display: flex;
-    align-items: center;
-    gap: 40px;
-  }
-
-  .hero-score-container {
-    position: relative;
-    width: 160px;
-    height: 160px;
-    flex-shrink: 0;
-  }
-
-  .hero-score-ring {
-    width: 160px;
-    height: 160px;
-    transform: rotate(-90deg);
-  }
-
-  .hero-score-ring circle {
-    fill: none;
-    stroke-width: 10;
-    stroke-linecap: round;
-  }
-
-  .hero-score-ring .bg { stroke: #f1f5f9; }
-  .hero-score-ring .fill {
-    stroke: var(--amber);
-    stroke-dasharray: 440;
-    stroke-dashoffset: 110;
-    transition: stroke-dashoffset 1.2s ease-out;
-  }
-
-  .hero-score-number {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-  }
-
-  .hero-score-value {
-    font-size: 42px;
-    font-weight: 700;
-    color: var(--amber);
-    line-height: 1;
-    letter-spacing: -1px;
-  }
-
-  .hero-score-label {
-    font-size: 11px;
-    color: var(--text-muted);
-    font-weight: 500;
-    margin-top: 4px;
-  }
-
-  .hero-info {
-    flex: 1;
-  }
-
-  .hero-title {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 4px;
-  }
-
-  .hero-description {
-    font-size: 13px;
-    color: var(--text-secondary);
-    line-height: 1.5;
-    margin-bottom: 16px;
-  }
-
-  .hero-meta {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    margin-bottom: 20px;
-    font-size: 12px;
-    color: var(--text-muted);
-  }
-
-  .hero-meta-item {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .hero-meta-item svg { width: 14px; height: 14px; }
-
-  .hero-actions {
-    display: flex;
-    gap: 10px;
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 20px;
-    border-radius: var(--radius-sm);
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s;
-    border: none;
-    text-decoration: none;
-  }
-
-  .btn svg { width: 16px; height: 16px; }
-
-  .btn-primary {
-    background: var(--primary);
-    color: white;
-    box-shadow: 0 1px 3px rgba(26,140,216,0.3);
-  }
-
-  .btn-primary:hover {
-    background: var(--primary-dark);
-    box-shadow: 0 4px 12px rgba(26,140,216,0.3);
-    transform: translateY(-1px);
-  }
-
-  .btn-secondary {
-    background: var(--white);
-    color: var(--text-secondary);
-    border: 1px solid var(--border);
-  }
-
-  .btn-secondary:hover {
-    border-color: var(--primary);
-    color: var(--primary);
-    background: var(--primary-light);
-  }
-
-  /* Mini scores row */
-  .mini-scores {
-    display: flex;
-    gap: 24px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border-light);
-    margin-top: 16px;
-  }
-
-  .mini-score-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-    padding: 6px 10px;
-    border-radius: var(--radius-xs);
-    transition: background 0.15s;
-  }
-
-  .mini-score-item:hover { background: var(--border-light); }
-
-  .mini-score-ring {
-    width: 36px;
-    height: 36px;
-    transform: rotate(-90deg);
-  }
-
-  .mini-score-ring circle {
-    fill: none;
-    stroke-width: 3;
-    stroke-linecap: round;
-  }
-
-  .mini-score-ring .bg { stroke: #f1f5f9; }
-
-  .mini-score-text {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text);
-  }
-
-  .mini-score-label {
-    font-size: 11px;
-    color: var(--text-muted);
-  }
-
-  /* ===== MODULE CARDS ===== */
-  .module-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-    margin-bottom: 20px;
-  }
-
   .module-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 20px;
-    box-shadow: var(--shadow-sm);
-    transition: all 0.2s;
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
+    background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px; transition: all 0.2s; cursor: pointer; position: relative; overflow: hidden;
+  }
+  .module-card:hover { border-color: var(--primary); transform: translateY(-1px); }
+
+  /* Colored top stripe */
+  .module-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  }
+  .module-card.worst::before { background: var(--amber); }
+  .module-card.gantt::before { background: var(--violet); }
+  .module-card.scheduler::before { background: var(--primary); }
+  .module-card.table::before { background: var(--teal); }
+
+  /* Worst module card (2x width) */
+  .module-card.worst {
+    background: var(--amber-light); border-color: rgba(200,127,10,0.2);
   }
 
-  .module-card:hover {
-    box-shadow: var(--shadow-md);
-    border-color: var(--primary);
-    transform: translateY(-2px);
-  }
+  .module-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .module-card-name { font-size: 13px; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 8px; }
 
-  .module-card-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 16px;
-  }
+  .module-icon { width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+  .module-icon svg { width: 14px; height: 14px; }
+  .module-icon.takt { background: var(--pink-light); color: var(--pink); }
+  .module-icon.gantt { background: var(--violet-light); color: var(--violet); }
+  .module-icon.scheduler { background: var(--primary-light); color: var(--primary); }
+  .module-icon.table { background: var(--teal-light); color: var(--teal); }
 
-  .module-card-title-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+  /* Text score (no tiny donuts) */
+  .module-score { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
+  .module-score.green { color: var(--green); }
+  .module-score.amber { color: var(--amber); }
+  .module-score.red { color: var(--red); }
 
-  .module-icon {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
+  /* Compact chip scores for healthy modules */
+  .module-score-sm { font-size: 16px; font-weight: 700; letter-spacing: -0.3px; }
 
-  .module-icon svg { width: 16px; height: 16px; }
-  .module-icon.gantt { background: #ede9fe; color: #7c3aed; }
-  .module-icon.takt { background: #fce7f3; color: #db2777; }
-  .module-icon.scheduler { background: #e0f2fe; color: #0284c7; }
-  .module-icon.table { background: #ecfdf5; color: #059669; }
-
-  .module-card-name {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text);
-  }
-
-  .module-card-score {
-    position: relative;
-    width: 48px;
-    height: 48px;
-  }
-
-  .module-card-score-ring {
-    width: 48px;
-    height: 48px;
-    transform: rotate(-90deg);
-  }
-
-  .module-card-score-ring circle {
-    fill: none;
-    stroke-width: 4;
-    stroke-linecap: round;
-  }
-
-  .module-card-score-ring .bg { stroke: #f1f5f9; }
-
-  .module-card-score-value {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 14px;
-    font-weight: 700;
-  }
-
-  .module-findings {
-    margin-bottom: 16px;
-  }
-
-  .module-finding-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    color: var(--text-secondary);
-    padding: 4px 0;
-  }
-
-  .finding-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
+  .module-findings { margin-bottom: 12px; }
+  .module-finding-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary); padding: 3px 0; }
+  .finding-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
   .finding-dot.red { background: var(--red); }
   .finding-dot.amber { background: var(--amber); }
   .finding-dot.green { background: var(--green); }
 
-  .module-card-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 12px;
-    border-top: 1px solid var(--border-light);
-  }
-
-  .module-card-time {
-    font-size: 11px;
-    color: var(--text-muted);
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-
+  .module-card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--border-light); }
+  .module-card-time { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
   .module-card-time svg { width: 12px; height: 12px; }
-
-  .module-card-action {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--primary);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-
+  .module-card-action { font-size: 12px; font-weight: 600; color: var(--primary); cursor: pointer; display: flex; align-items: center; gap: 4px; }
   .module-card-action:hover { text-decoration: underline; }
   .module-card-action svg { width: 12px; height: 12px; }
 
   /* ===== INSIGHTS FEED ===== */
-  .section-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
-  }
-
-  .section-title {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--text);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .section-title svg { width: 18px; height: 18px; color: var(--text-muted); }
-
-  .section-link {
-    font-size: 12px;
-    color: var(--primary);
-    cursor: pointer;
-    font-weight: 500;
-  }
-
-  .section-link:hover { text-decoration: underline; }
-
-  .insights-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-sm);
-    overflow: hidden;
-    margin-bottom: 20px;
-  }
+  .insights-list { margin-bottom: 24px; }
 
   .insight-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 20px;
-    border-bottom: 1px solid var(--border-light);
-    transition: background 0.15s;
-    cursor: pointer;
+    display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+    background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    margin-bottom: 6px; transition: background 0.15s; cursor: pointer;
+    border-left: 4px solid transparent;
   }
-
-  .insight-row:last-child { border-bottom: none; }
   .insight-row:hover { background: var(--border-light); }
-
-  .insight-icon {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .insight-icon svg { width: 16px; height: 16px; }
-  .insight-icon.critical { background: var(--red-light); color: var(--red); }
-  .insight-icon.warning { background: var(--amber-light); color: var(--amber); }
-  .insight-icon.info { background: var(--blue-light); color: var(--blue); }
-  .insight-icon.success { background: var(--green-light); color: var(--green); }
+  .insight-row.critical { border-left-color: var(--red); background: var(--red-light); }
+  .insight-row.warning { border-left-color: var(--amber); background: var(--amber-light); }
+  .insight-row.info { border-left-color: var(--blue); }
+  .insight-row.success { border-left-color: var(--green); background: var(--green-light); }
 
   .insight-content { flex: 1; }
-
-  .insight-text {
-    font-size: 13px;
-    color: var(--text);
-    line-height: 1.4;
-  }
-
+  .insight-text { font-size: 13px; color: var(--text); line-height: 1.4; }
   .insight-text strong { font-weight: 600; }
+  .insight-meta { display: flex; align-items: center; gap: 10px; margin-top: 4px; font-size: 11px; color: var(--text-muted); }
 
-  .insight-meta {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 4px;
-    font-size: 11px;
-    color: var(--text-muted);
-  }
+  .insight-badge { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.3px; }
+  .badge-critical { background: var(--red-bg); color: var(--red); }
+  .badge-warning { background: var(--amber-bg); color: var(--amber); }
+  .badge-info { background: #d0e1f9; color: var(--blue); }
+  .badge-success { background: var(--green-bg); color: var(--green); }
 
-  .insight-badge {
-    font-size: 10px;
-    font-weight: 600;
-    padding: 2px 8px;
-    border-radius: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
-  }
-
-  .badge-critical { background: var(--red-bg); color: #dc2626; }
-  .badge-warning { background: var(--amber-bg); color: #d97706; }
-  .badge-info { background: #dbeafe; color: #2563eb; }
-  .badge-success { background: var(--green-bg); color: #16a34a; }
-
-  .insight-action {
-    font-size: 12px;
-    color: var(--primary);
-    font-weight: 500;
-    white-space: nowrap;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-
+  .insight-action { font-size: 12px; color: var(--primary); font-weight: 500; white-space: nowrap; display: flex; align-items: center; gap: 4px; }
   .insight-action svg { width: 14px; height: 14px; }
 
-  /* ===== DCMA CRITERIA SECTION ===== */
-  .dcma-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-sm);
-    overflow: hidden;
-    margin-bottom: 20px;
+  /* ===== DCMA DRAWER TRIGGER (replaces inline accordion) ===== */
+  .dcma-trigger {
+    display: flex; align-items: center; gap: 12px; padding: 14px 20px;
+    background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+    cursor: pointer; transition: all 0.15s; margin-bottom: 20px;
   }
-
-  .dcma-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 16px 20px;
-    cursor: pointer;
-    transition: background 0.15s;
-  }
-
-  .dcma-header:hover { background: var(--border-light); }
-
-  .dcma-header-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .dcma-header-left svg { width: 18px; height: 18px; color: var(--text-muted); }
-
-  .dcma-header-title {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text);
-  }
-
-  .dcma-header-subtitle {
-    font-size: 12px;
-    color: var(--text-muted);
-  }
-
-  .dcma-toggle svg {
-    width: 16px;
-    height: 16px;
-    color: var(--text-muted);
-    transition: transform 0.2s;
-  }
-
-  .dcma-body {
-    border-top: 1px solid var(--border-light);
-  }
-
-  .dcma-summary-bar {
-    display: flex;
-    height: 6px;
-    margin: 16px 20px 12px;
-    border-radius: 3px;
-    overflow: hidden;
-    gap: 2px;
-  }
-
-  .dcma-bar-pass { background: var(--green); flex: 10; border-radius: 3px; }
-  .dcma-bar-warn { background: var(--amber); flex: 3; border-radius: 3px; }
-  .dcma-bar-fail { background: var(--red); flex: 2; border-radius: 3px; }
-
-  .dcma-summary-legend {
-    display: flex;
-    gap: 20px;
-    padding: 0 20px 16px;
-    font-size: 11px;
-    color: var(--text-muted);
-  }
-
-  .dcma-legend-item {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .dcma-legend-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-  }
-
-  .dcma-criteria-list {
-    padding: 0 20px 16px;
-  }
-
-  .dcma-criterion {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--border-light);
-  }
-
-  .dcma-criterion:last-child { border-bottom: none; }
-
-  .dcma-status-icon {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .dcma-status-icon svg { width: 14px; height: 14px; }
-  .dcma-status-icon.pass { background: var(--green-light); color: var(--green); }
-  .dcma-status-icon.warn { background: var(--amber-light); color: var(--amber); }
-  .dcma-status-icon.fail { background: var(--red-light); color: var(--red); }
-
-  .dcma-criterion-info { flex: 1; }
-
-  .dcma-criterion-name {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .dcma-info-icon {
-    width: 14px;
-    height: 14px;
-    color: var(--text-muted);
-    cursor: help;
-    opacity: 0.5;
-  }
-
-  .dcma-info-icon:hover { opacity: 1; }
-
-  .dcma-criterion-desc {
-    font-size: 11px;
-    color: var(--text-muted);
-    margin-top: 2px;
-  }
-
-  .dcma-criterion-status {
-    font-size: 12px;
-    font-weight: 500;
-    white-space: nowrap;
-  }
-
-  .dcma-criterion-status.pass { color: var(--green); }
-  .dcma-criterion-status.warn { color: var(--amber); }
-  .dcma-criterion-status.fail { color: var(--red); }
-
-  .dcma-fix-link {
-    font-size: 11px;
-    color: var(--primary);
-    font-weight: 500;
-    cursor: pointer;
-    padding: 4px 10px;
-    border-radius: 4px;
-    background: var(--primary-light);
-  }
-
-  .dcma-fix-link:hover { background: #d0ebfa; }
+  .dcma-trigger:hover { border-color: var(--primary); background: var(--primary-light); }
+  .dcma-trigger-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .dcma-trigger-icon svg { width: 18px; height: 18px; }
+  .dcma-trigger-info { flex: 1; }
+  .dcma-trigger-title { font-size: 13px; font-weight: 600; color: var(--text); }
+  .dcma-trigger-subtitle { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+  .dcma-trigger-stats { display: flex; gap: 12px; }
+  .dcma-stat { font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 4px; }
+  .dcma-stat .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dcma-trigger-arrow { width: 18px; height: 18px; color: var(--text-muted); }
 
   /* ===== QUICK ACTIONS ===== */
-  .quick-actions {
-    display: flex;
-    gap: 12px;
-    margin-bottom: 20px;
-  }
-
+  .quick-actions { display: flex; gap: 10px; margin-bottom: 20px; }
   .quick-action-card {
-    flex: 1;
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 16px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    cursor: pointer;
-    transition: all 0.2s;
+    flex: 1; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: all 0.15s;
   }
+  .quick-action-card:hover { border-color: var(--primary); background: var(--primary-light); }
+  .quick-action-icon { width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; background: var(--border-light); color: var(--text-secondary); flex-shrink: 0; }
+  .quick-action-icon svg { width: 16px; height: 16px; }
+  .quick-action-text { font-size: 13px; font-weight: 500; color: var(--text); }
+  .quick-action-desc { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
 
-  .quick-action-card:hover {
-    border-color: var(--primary);
-    background: var(--primary-light);
-  }
-
-  .quick-action-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--border-light);
-    color: var(--text-secondary);
-    flex-shrink: 0;
-  }
-
-  .quick-action-icon svg { width: 18px; height: 18px; }
-
-  .quick-action-text {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text);
-  }
-
-  .quick-action-desc {
-    font-size: 11px;
-    color: var(--text-muted);
-    margin-top: 2px;
-  }
-
-  /* ===== ANIMATIONS ===== */
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .hero-card { animation: fadeIn 0.4s ease-out; }
-  .module-card:nth-child(1) { animation: fadeIn 0.4s ease-out 0.05s both; }
-  .module-card:nth-child(2) { animation: fadeIn 0.4s ease-out 0.1s both; }
-  .module-card:nth-child(3) { animation: fadeIn 0.4s ease-out 0.15s both; }
-  .module-card:nth-child(4) { animation: fadeIn 0.4s ease-out 0.2s both; }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.5; }
-  }
-
-  .health-dot { animation: pulse 2s infinite; }
-
-  /* Score change indicator */
-  .score-change {
-    font-size: 11px;
-    font-weight: 600;
-    padding: 2px 6px;
-    border-radius: 4px;
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-  }
-
-  .score-change.up { background: var(--green-light); color: var(--green); }
-  .score-change.down { background: var(--red-light); color: var(--red); }
-
-  /* Sparkline placeholder */
-  .sparkline {
-    width: 60px;
-    height: 20px;
-    display: flex;
-    align-items: flex-end;
-    gap: 2px;
-  }
-
-  .sparkline-bar {
-    flex: 1;
-    border-radius: 1px;
-    background: var(--primary);
-    opacity: 0.3;
-  }
-
-  .sparkline-bar:last-child { opacity: 0.8; }
+  /* Animations */
+  @keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+  .status-header { animation: fadeIn 0.4s ease-out; }
+  .module-card:nth-child(1) { animation: fadeIn 0.3s ease-out 0.05s both; }
+  .module-card:nth-child(2) { animation: fadeIn 0.3s ease-out 0.1s both; }
+  .module-card:nth-child(3) { animation: fadeIn 0.3s ease-out 0.15s both; }
+  .module-card:nth-child(4) { animation: fadeIn 0.3s ease-out 0.2s both; }
 </style>
 </head>
 <body>
@@ -1027,109 +327,49 @@
 <!-- WIREFRAME NAVIGATION -->
 <nav class="wf-nav">
   <span class="wf-nav-label">Wireframes</span>
-  <a href="plan-health-hub.html" class="active">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-    Plan Health Hub
-  </a>
-  <a href="ai-side-panel.html">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="14" y="3" width="7" height="18" rx="1"/><path d="M3 8h7M3 12h5M3 16h7"/></svg>
-    Side Panel
-  </a>
-  <a href="scheduler-with-ai.html">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-    Scheduler + AI
-  </a>
+  <a href="plan-health-hub.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Plan Health Hub</a>
+  <a href="ai-side-panel.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="14" y="3" width="7" height="18" rx="1"/><path d="M3 8h7M3 12h5M3 16h7"/></svg>Side Panel</a>
+  <a href="scheduler-with-ai.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Scheduler + AI</a>
   <div class="wf-nav-sep"></div>
-  <a href="review-flow.html">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
-    Review Flow
-  </a>
-  <a href="first-time-experience.html">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
-    FTE & Education
-  </a>
+  <a href="review-flow.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>Review Flow</a>
+  <a href="first-time-experience.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>FTE & Education</a>
 </nav>
 
-<!-- ===== SIDEBAR ===== -->
+<!-- SIDEBAR -->
 <nav class="sidebar">
   <div class="sidebar-brand">
     <div class="sidebar-brand-logo">V</div>
     <div class="sidebar-brand-text">Pre-Sales Workspace</div>
   </div>
-
   <div class="sidebar-section-label">Project</div>
   <div class="sidebar-nav">
-    <a class="sidebar-item" href="#">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-      Dashboard
-    </a>
-    <a class="sidebar-item" href="#">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-      Tile View
-    </a>
-    <a class="sidebar-item" href="#">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
-      Constraint Log
-    </a>
-    <a class="sidebar-item" href="#">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
-      Notification
-    </a>
-    <a class="sidebar-item" href="#">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a4 4 0 00-8 0v2"/></svg>
-      Takt Visualizer
-    </a>
-    <a class="sidebar-item" href="#">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
-      BIM
-    </a>
-    <a class="sidebar-item" href="#">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-      Visilean Maps
-    </a>
-    <a class="sidebar-item" href="#">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-      Template Manager
-    </a>
-    <a class="sidebar-item" href="#">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18M3 8h18M3 13h12M3 18h8"/></svg>
-      New Table View
-    </a>
-    <a class="sidebar-item" href="#">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h9M8 18h5M3 6h.01M3 12h.01M3 18h.01"/></svg>
-      New Gantt View
-    </a>
-    <a class="sidebar-item" href="#">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-      New Scheduler
-    </a>
-    <a class="sidebar-item" href="#">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/></svg>
-      Split View
-    </a>
-
+    <a class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+    <a class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Tile View</a>
+    <a class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>Constraint Log</a>
+    <a class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>Notification</a>
+    <a class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>Takt Visualizer</a>
+    <a class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>BIM</a>
+    <a class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>Visilean Maps</a>
+    <a class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Template Manager</a>
+    <a class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18M3 8h18M3 13h12M3 18h8"/></svg>New Table View</a>
+    <a class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h9M8 18h5M3 6h.01M3 12h.01M3 18h.01"/></svg>New Gantt View</a>
+    <a class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>New Scheduler</a>
+    <a class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/></svg>Split View</a>
     <div class="sidebar-divider"></div>
-
-    <!-- AI HUB NAV ITEM -->
-    <a class="sidebar-item ai-hub active" href="#">
+    <a class="sidebar-item active" style="position:relative;">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
       Plan Health Hub
-      <span class="health-dot"></span>
+      <span class="health-dot" style="background:var(--amber);box-shadow:0 0 0 3px rgba(200,127,10,0.2);"></span>
     </a>
   </div>
-
-  <div class="sidebar-section-label" style="color: var(--text-muted);">Others</div>
+  <div class="sidebar-section-label" style="color:var(--text-muted);">Others</div>
   <div class="sidebar-nav">
-    <a class="sidebar-item" href="#">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
-      More
-    </a>
+    <a class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>More</a>
   </div>
 </nav>
 
-<!-- ===== MAIN ===== -->
+<!-- MAIN -->
 <div class="main">
-  <!-- Header -->
   <div class="header">
     <div class="header-left">
       <div class="header-date">
@@ -1143,311 +383,173 @@
     </div>
     <div class="header-right">
       <div class="header-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        Settings
+      </div>
+      <div class="header-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
         Export
       </div>
     </div>
   </div>
 
-  <!-- Content -->
   <div class="content">
 
-    <!-- Page Header -->
-    <div class="page-header">
-      <div class="page-header-left">
-        <div class="page-header-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+    <!-- STATUS-AWARE HEADER (replaces static hero) -->
+    <div class="status-header">
+      <div class="status-main">
+        <div class="status-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Needs attention
         </div>
-        <div>
-          <div class="page-title">Plan Health Hub</div>
-          <div class="page-subtitle">DCMA 14-Point schedule assessment across all modules</div>
+        <div class="status-title">5 issues found across your schedule</div>
+        <div class="status-subtitle">
+          Takt Planning scored lowest at <strong>70/100</strong> with 4 negative float activities.
+          Scheduler CPM has 6 activities missing predecessors.
         </div>
-      </div>
-      <div class="page-header-actions">
-        <button class="btn btn-secondary">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
-          Settings
-        </button>
-      </div>
-    </div>
-
-    <!-- Hero Score Card -->
-    <div class="hero-card">
-      <div class="hero-score-container">
-        <svg class="hero-score-ring" viewBox="0 0 160 160">
-          <circle class="bg" cx="80" cy="80" r="70"/>
-          <circle class="fill" cx="80" cy="80" r="70"/>
-        </svg>
-        <div class="hero-score-number">
-          <div class="hero-score-value">75</div>
-          <div class="hero-score-label">out of 100</div>
-        </div>
-      </div>
-      <div class="hero-info">
-        <div class="hero-title">Overall Plan Health Score</div>
-        <div class="hero-description">
-          Your project schedule scored <strong>75/100</strong> based on DCMA 14-point assessment.
-          <span class="score-change up">+5 since last review</span>
-        </div>
-        <div class="hero-meta">
-          <div class="hero-meta-item">
+        <div class="status-meta">
+          <div class="status-meta-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             Last reviewed: 2 hours ago
           </div>
-          <div class="hero-meta-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
-            Support Training &amp; F... project
-          </div>
-          <div class="hero-meta-item">
-            <div class="sparkline">
-              <div class="sparkline-bar" style="height: 40%"></div>
-              <div class="sparkline-bar" style="height: 55%"></div>
-              <div class="sparkline-bar" style="height: 50%"></div>
-              <div class="sparkline-bar" style="height: 65%"></div>
-              <div class="sparkline-bar" style="height: 75%"></div>
-            </div>
-            Trending up
+          <div class="status-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="8.5" cy="7" r="4"/></svg>
+            Support Training &amp; F...
           </div>
         </div>
-        <div class="hero-actions">
+        <div class="status-actions">
           <button class="btn btn-primary">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
-            Run Full Plan Review
+            <span>Run Full Plan Review<span class="btn-subtitle">All 4 modules (~60 seconds)</span></span>
           </button>
           <button class="btn btn-secondary">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
             Export Report
           </button>
         </div>
+      </div>
 
-        <!-- Mini Scores -->
-        <div class="mini-scores">
-          <div class="mini-score-item">
-            <svg class="mini-score-ring" viewBox="0 0 36 36">
-              <circle class="bg" cx="18" cy="18" r="15" stroke="#f1f5f9" fill="none" stroke-width="3"/>
-              <circle cx="18" cy="18" r="15" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="14" transform="rotate(-90 18 18)"/>
-            </svg>
-            <div>
-              <div class="mini-score-text" style="color: var(--green);">85</div>
-              <div class="mini-score-label">Gantt</div>
-            </div>
+      <!-- Score Timeline -->
+      <div class="status-timeline">
+        <div class="timeline-title">Score Trend</div>
+        <div class="timeline-score-row">
+          <span class="timeline-score-big">75</span>
+          <span class="timeline-score-label">/ 100</span>
+          <span class="timeline-change">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+            +5
+          </span>
+        </div>
+        <div class="timeline-chart">
+          <div class="chart-bar-wrap">
+            <div class="chart-bar" style="height:40px; background:var(--red-bg);"></div>
+            <div class="chart-label">W7</div>
           </div>
-          <div class="mini-score-item">
-            <svg class="mini-score-ring" viewBox="0 0 36 36">
-              <circle class="bg" cx="18" cy="18" r="15" stroke="#f1f5f9" fill="none" stroke-width="3"/>
-              <circle cx="18" cy="18" r="15" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="28" transform="rotate(-90 18 18)"/>
-            </svg>
-            <div>
-              <div class="mini-score-text" style="color: var(--amber);">70</div>
-              <div class="mini-score-label">Takt</div>
-            </div>
+          <div class="chart-bar-wrap">
+            <div class="chart-bar" style="height:50px; background:var(--amber-bg);"></div>
+            <div class="chart-label">W8</div>
           </div>
-          <div class="mini-score-item">
-            <svg class="mini-score-ring" viewBox="0 0 36 36">
-              <circle class="bg" cx="18" cy="18" r="15" stroke="#f1f5f9" fill="none" stroke-width="3"/>
-              <circle cx="18" cy="18" r="15" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="24" transform="rotate(-90 18 18)"/>
-            </svg>
-            <div>
-              <div class="mini-score-text" style="color: var(--amber);">74</div>
-              <div class="mini-score-label">Scheduler</div>
-            </div>
+          <div class="chart-bar-wrap">
+            <div class="chart-bar" style="height:48px; background:var(--amber-bg);"></div>
+            <div class="chart-label">W9</div>
           </div>
-          <div class="mini-score-item">
-            <svg class="mini-score-ring" viewBox="0 0 36 36">
-              <circle class="bg" cx="18" cy="18" r="15" stroke="#f1f5f9" fill="none" stroke-width="3"/>
-              <circle cx="18" cy="18" r="15" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="26" transform="rotate(-90 18 18)"/>
-            </svg>
-            <div>
-              <div class="mini-score-text" style="color: var(--amber);">72</div>
-              <div class="mini-score-label">Table</div>
-            </div>
+          <div class="chart-bar-wrap">
+            <div class="chart-bar" style="height:56px; background:var(--amber-bg);"></div>
+            <div class="chart-label">W10</div>
+          </div>
+          <div class="chart-bar-wrap">
+            <div class="chart-bar" style="height:62px; background:var(--amber-bg);"></div>
+            <div class="chart-label">W11</div>
+          </div>
+          <div class="chart-bar-wrap">
+            <div class="chart-bar" style="height:68px; background:var(--green-bg); border:1px solid var(--green);"></div>
+            <div class="chart-label" style="font-weight:600; color:var(--text);">Now</div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Module Score Cards -->
-    <div class="section-header">
-      <div class="section-title">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-        Module Health
+    <!-- ASYMMETRIC MODULE CARDS -->
+    <div class="module-section">
+      <div class="section-header">
+        <div class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Module Health
+        </div>
       </div>
-    </div>
-    <div class="module-grid">
-      <!-- Gantt Card -->
-      <div class="module-card">
-        <div class="module-card-header">
-          <div class="module-card-title-row">
-            <div class="module-icon gantt">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h9M8 18h5M3 6h.01M3 12h.01M3 18h.01"/></svg>
+      <div class="module-grid">
+        <!-- WORST MODULE: Takt (70) — gets 2x width -->
+        <div class="module-card worst">
+          <div class="module-card-header">
+            <div class="module-card-name">
+              <div class="module-icon takt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg></div>
+              Takt Planning
+              <span style="font-size:11px; font-weight:600; color:var(--red); background:var(--red-light); padding:2px 8px; border-radius:10px;">Lowest</span>
             </div>
-            <div class="module-card-name">Gantt Schedule</div>
+            <div class="module-score amber">70</div>
           </div>
-          <div class="module-card-score">
-            <svg class="module-card-score-ring" viewBox="0 0 48 48">
-              <circle class="bg" cx="24" cy="24" r="20" stroke="#f1f5f9" fill="none" stroke-width="4"/>
-              <circle cx="24" cy="24" r="20" fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round" stroke-dasharray="125.6" stroke-dashoffset="19" transform="rotate(-90 24 24)"/>
-            </svg>
-            <div class="module-card-score-value" style="color: var(--green);">85</div>
+          <div class="module-findings">
+            <div class="module-finding-item"><span class="finding-dot red"></span>4 activities with negative float</div>
+            <div class="module-finding-item"><span class="finding-dot amber"></span>Logic density below 80% threshold</div>
+            <div class="module-finding-item"><span class="finding-dot amber"></span>3 high-duration activities</div>
           </div>
-        </div>
-        <div class="module-findings">
-          <div class="module-finding-item">
-            <span class="finding-dot red"></span>
-            2 missing successor links
-          </div>
-          <div class="module-finding-item">
-            <span class="finding-dot amber"></span>
-            5 hard constraints detected
-          </div>
-          <div class="module-finding-item">
-            <span class="finding-dot green"></span>
-            Critical path valid
+          <div class="module-card-footer">
+            <div class="module-card-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>2h ago</div>
+            <div class="module-card-action">View Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
           </div>
         </div>
-        <div class="module-card-footer">
-          <div class="module-card-time">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            1h ago
-          </div>
-          <div class="module-card-action">
-            View Details
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-          </div>
-        </div>
-      </div>
 
-      <!-- Takt Card -->
-      <div class="module-card">
-        <div class="module-card-header">
-          <div class="module-card-title-row">
-            <div class="module-icon takt">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+        <!-- Gantt (85) — compact chip -->
+        <div class="module-card gantt">
+          <div class="module-card-header" style="flex-direction:column; align-items:flex-start; gap:8px;">
+            <div class="module-card-name">
+              <div class="module-icon gantt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h9M8 18h5M3 6h.01M3 12h.01M3 18h.01"/></svg></div>
+              Gantt
             </div>
-            <div class="module-card-name">Takt Planning</div>
+            <div class="module-score-sm green">85</div>
           </div>
-          <div class="module-card-score">
-            <svg class="module-card-score-ring" viewBox="0 0 48 48">
-              <circle class="bg" cx="24" cy="24" r="20" stroke="#f1f5f9" fill="none" stroke-width="4"/>
-              <circle cx="24" cy="24" r="20" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-dasharray="125.6" stroke-dashoffset="38" transform="rotate(-90 24 24)"/>
-            </svg>
-            <div class="module-card-score-value" style="color: var(--amber);">70</div>
+          <div class="module-finding-item" style="font-size:11px;"><span class="finding-dot amber"></span>2 missing links</div>
+          <div class="module-card-footer" style="margin-top:8px;">
+            <div class="module-card-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>1h</div>
+            <div class="module-card-action">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
           </div>
         </div>
-        <div class="module-findings">
-          <div class="module-finding-item">
-            <span class="finding-dot red"></span>
-            4 activities with negative float
-          </div>
-          <div class="module-finding-item">
-            <span class="finding-dot amber"></span>
-            Logic density below threshold
-          </div>
-          <div class="module-finding-item">
-            <span class="finding-dot amber"></span>
-            3 high-duration activities
-          </div>
-        </div>
-        <div class="module-card-footer">
-          <div class="module-card-time">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            2h ago
-          </div>
-          <div class="module-card-action">
-            View Details
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-          </div>
-        </div>
-      </div>
 
-      <!-- Scheduler Card -->
-      <div class="module-card">
-        <div class="module-card-header">
-          <div class="module-card-title-row">
-            <div class="module-icon scheduler">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <!-- Scheduler (74) — compact -->
+        <div class="module-card scheduler">
+          <div class="module-card-header" style="flex-direction:column; align-items:flex-start; gap:8px;">
+            <div class="module-card-name">
+              <div class="module-icon scheduler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+              Scheduler
             </div>
-            <div class="module-card-name">Scheduler CPM</div>
+            <div class="module-score-sm amber">74</div>
           </div>
-          <div class="module-card-score">
-            <svg class="module-card-score-ring" viewBox="0 0 48 48">
-              <circle class="bg" cx="24" cy="24" r="20" stroke="#f1f5f9" fill="none" stroke-width="4"/>
-              <circle cx="24" cy="24" r="20" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-dasharray="125.6" stroke-dashoffset="33" transform="rotate(-90 24 24)"/>
-            </svg>
-            <div class="module-card-score-value" style="color: var(--amber);">74</div>
+          <div class="module-finding-item" style="font-size:11px;"><span class="finding-dot red"></span>6 no predecessors</div>
+          <div class="module-card-footer" style="margin-top:8px;">
+            <div class="module-card-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>2h</div>
+            <div class="module-card-action">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
           </div>
         </div>
-        <div class="module-findings">
-          <div class="module-finding-item">
-            <span class="finding-dot red"></span>
-            6 activities missing predecessors
-          </div>
-          <div class="module-finding-item">
-            <span class="finding-dot amber"></span>
-            Resource leveling needed
-          </div>
-          <div class="module-finding-item">
-            <span class="finding-dot green"></span>
-            Baseline comparison aligned
-          </div>
-        </div>
-        <div class="module-card-footer">
-          <div class="module-card-time">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            2h ago
-          </div>
-          <div class="module-card-action">
-            View Details
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-          </div>
-        </div>
-      </div>
 
-      <!-- Table Card -->
-      <div class="module-card">
-        <div class="module-card-header">
-          <div class="module-card-title-row">
-            <div class="module-icon table">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18M3 8h18M3 13h12M3 18h8"/></svg>
+        <!-- Table (72) — compact -->
+        <div class="module-card table">
+          <div class="module-card-header" style="flex-direction:column; align-items:flex-start; gap:8px;">
+            <div class="module-card-name">
+              <div class="module-icon table"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18M3 8h18M3 13h12M3 18h8"/></svg></div>
+              Table
             </div>
-            <div class="module-card-name">Activity Table</div>
+            <div class="module-score-sm amber">72</div>
           </div>
-          <div class="module-card-score">
-            <svg class="module-card-score-ring" viewBox="0 0 48 48">
-              <circle class="bg" cx="24" cy="24" r="20" stroke="#f1f5f9" fill="none" stroke-width="4"/>
-              <circle cx="24" cy="24" r="20" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-dasharray="125.6" stroke-dashoffset="35" transform="rotate(-90 24 24)"/>
-            </svg>
-            <div class="module-card-score-value" style="color: var(--amber);">72</div>
-          </div>
-        </div>
-        <div class="module-findings">
-          <div class="module-finding-item">
-            <span class="finding-dot red"></span>
-            8 incomplete activity definitions
-          </div>
-          <div class="module-finding-item">
-            <span class="finding-dot amber"></span>
-            12 activities without resources
-          </div>
-          <div class="module-finding-item">
-            <span class="finding-dot green"></span>
-            Duration ranges acceptable
-          </div>
-        </div>
-        <div class="module-card-footer">
-          <div class="module-card-time">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            3h ago
-          </div>
-          <div class="module-card-action">
-            View Details
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          <div class="module-finding-item" style="font-size:11px;"><span class="finding-dot red"></span>8 incomplete defs</div>
+          <div class="module-card-footer" style="margin-top:8px;">
+            <div class="module-card-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>3h</div>
+            <div class="module-card-action">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Recent Insights -->
+    <!-- INSIGHTS FEED with colored left borders -->
     <div class="section-header">
       <div class="section-title">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
@@ -1455,339 +557,66 @@
       </div>
       <span class="section-link">View All History</span>
     </div>
-    <div class="insights-card">
-      <div class="insight-row">
-        <div class="insight-icon critical">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        </div>
+    <div class="insights-list">
+      <div class="insight-row critical">
         <div class="insight-content">
-          <div class="insight-text">Found <strong>6 activities with no predecessors</strong> in Scheduler CPM view</div>
-          <div class="insight-meta">
-            <span class="insight-badge badge-critical">Critical</span>
-            <span>Scheduler</span>
-            <span>2 hours ago</span>
-          </div>
+          <div class="insight-text">Found <strong>6 activities with no predecessors</strong> in Scheduler CPM</div>
+          <div class="insight-meta"><span class="insight-badge badge-critical">Critical</span><span>Scheduler</span><span>2 hours ago</span></div>
         </div>
-        <div class="insight-action">
-          Fix
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-        </div>
+        <div class="insight-action">Fix <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
       </div>
 
-      <div class="insight-row">
-        <div class="insight-icon warning">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-        </div>
+      <div class="insight-row warning">
         <div class="insight-content">
-          <div class="insight-text"><strong>Logic density at 62%</strong> in Takt Planning — below recommended 80% threshold</div>
-          <div class="insight-meta">
-            <span class="insight-badge badge-warning">Warning</span>
-            <span>Takt</span>
-            <span>2 hours ago</span>
-          </div>
+          <div class="insight-text"><strong>Logic density at 62%</strong> in Takt Planning — below 80% threshold</div>
+          <div class="insight-meta"><span class="insight-badge badge-warning">Warning</span><span>Takt</span><span>2 hours ago</span></div>
         </div>
-        <div class="insight-action">
-          Review
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-        </div>
+        <div class="insight-action">Review <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
       </div>
 
-      <div class="insight-row">
-        <div class="insight-icon warning">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-        </div>
+      <div class="insight-row warning">
         <div class="insight-content">
-          <div class="insight-text"><strong>5 hard constraints</strong> detected in Gantt Schedule — may limit scheduling flexibility</div>
-          <div class="insight-meta">
-            <span class="insight-badge badge-warning">Warning</span>
-            <span>Gantt</span>
-            <span>1 hour ago</span>
-          </div>
+          <div class="insight-text"><strong>5 hard constraints</strong> in Gantt Schedule — may limit flexibility</div>
+          <div class="insight-meta"><span class="insight-badge badge-warning">Warning</span><span>Gantt</span><span>1 hour ago</span></div>
         </div>
-        <div class="insight-action">
-          Review
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-        </div>
+        <div class="insight-action">Review <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
       </div>
 
-      <div class="insight-row">
-        <div class="insight-icon success">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-        </div>
+      <div class="insight-row success">
         <div class="insight-content">
-          <div class="insight-text"><strong>Critical path validated</strong> in Gantt Schedule — no anomalies detected</div>
-          <div class="insight-meta">
-            <span class="insight-badge badge-success">Passed</span>
-            <span>Gantt</span>
-            <span>1 hour ago</span>
-          </div>
+          <div class="insight-text"><strong>Critical path validated</strong> in Gantt Schedule — no anomalies</div>
+          <div class="insight-meta"><span class="insight-badge badge-success">Passed</span><span>Gantt</span><span>1 hour ago</span></div>
         </div>
-        <div class="insight-action">
-          View
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-        </div>
+        <div class="insight-action">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
       </div>
 
-      <div class="insight-row">
-        <div class="insight-icon info">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-        </div>
+      <div class="insight-row info">
         <div class="insight-content">
-          <div class="insight-text"><strong>12 activities without assigned resources</strong> in Activity Table — consider resource allocation</div>
-          <div class="insight-meta">
-            <span class="insight-badge badge-info">Info</span>
-            <span>Table</span>
-            <span>3 hours ago</span>
-          </div>
+          <div class="insight-text"><strong>12 activities without resources</strong> in Activity Table</div>
+          <div class="insight-meta"><span class="insight-badge badge-info">Info</span><span>Table</span><span>3 hours ago</span></div>
         </div>
-        <div class="insight-action">
-          Review
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-        </div>
+        <div class="insight-action">Review <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
       </div>
     </div>
 
-    <!-- DCMA Criteria -->
-    <div class="dcma-card">
-      <div class="dcma-header">
-        <div class="dcma-header-left">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-          <div>
-            <div class="dcma-header-title">DCMA 14-Point Schedule Assessment</div>
-            <div class="dcma-header-subtitle">What we check and current status across all modules</div>
-          </div>
-        </div>
-        <div class="dcma-toggle">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </div>
+    <!-- DCMA CRITERIA — drawer trigger (not inline) -->
+    <div class="dcma-trigger">
+      <div class="dcma-trigger-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
       </div>
-      <div class="dcma-body">
-        <!-- Summary Bar -->
-        <div class="dcma-summary-bar">
-          <div class="dcma-bar-pass"></div>
-          <div class="dcma-bar-warn"></div>
-          <div class="dcma-bar-fail"></div>
-        </div>
-        <div class="dcma-summary-legend">
-          <div class="dcma-legend-item">
-            <div class="dcma-legend-dot" style="background: var(--green);"></div>
-            10 Passed
-          </div>
-          <div class="dcma-legend-item">
-            <div class="dcma-legend-dot" style="background: var(--amber);"></div>
-            3 Warnings
-          </div>
-          <div class="dcma-legend-item">
-            <div class="dcma-legend-dot" style="background: var(--red);"></div>
-            1 Failed
-          </div>
-        </div>
-
-        <!-- Criteria List -->
-        <div class="dcma-criteria-list">
-          <div class="dcma-criterion">
-            <div class="dcma-status-icon pass">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <div class="dcma-criterion-info">
-              <div class="dcma-criterion-name">
-                Logic — Predecessors
-                <svg class="dcma-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-              </div>
-              <div class="dcma-criterion-desc">All activities have at least one predecessor relationship</div>
-            </div>
-            <div class="dcma-criterion-status pass">Pass</div>
-          </div>
-
-          <div class="dcma-criterion">
-            <div class="dcma-status-icon fail">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            </div>
-            <div class="dcma-criterion-info">
-              <div class="dcma-criterion-name">
-                Logic — Successors
-                <svg class="dcma-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-              </div>
-              <div class="dcma-criterion-desc">12 activities found without successor links — creating dangling schedule ends</div>
-            </div>
-            <div class="dcma-criterion-status fail">Fail — 12 activities</div>
-            <span class="dcma-fix-link">Fix</span>
-          </div>
-
-          <div class="dcma-criterion">
-            <div class="dcma-status-icon pass">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <div class="dcma-criterion-info">
-              <div class="dcma-criterion-name">
-                Relationship Types
-                <svg class="dcma-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-              </div>
-              <div class="dcma-criterion-desc">Finish-to-Start relationships used appropriately across the schedule</div>
-            </div>
-            <div class="dcma-criterion-status pass">Pass</div>
-          </div>
-
-          <div class="dcma-criterion">
-            <div class="dcma-status-icon warn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            </div>
-            <div class="dcma-criterion-info">
-              <div class="dcma-criterion-name">
-                Hard Constraints
-                <svg class="dcma-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-              </div>
-              <div class="dcma-criterion-desc">5 hard date constraints found — may reduce scheduling flexibility</div>
-            </div>
-            <div class="dcma-criterion-status warn">Warning — 5 found</div>
-            <span class="dcma-fix-link">Review</span>
-          </div>
-
-          <div class="dcma-criterion">
-            <div class="dcma-status-icon pass">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <div class="dcma-criterion-info">
-              <div class="dcma-criterion-name">
-                High Float
-                <svg class="dcma-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-              </div>
-              <div class="dcma-criterion-desc">No activities exceed the high-float threshold of 44 working days</div>
-            </div>
-            <div class="dcma-criterion-status pass">Pass</div>
-          </div>
-
-          <div class="dcma-criterion">
-            <div class="dcma-status-icon pass">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <div class="dcma-criterion-info">
-              <div class="dcma-criterion-name">
-                Negative Float
-                <svg class="dcma-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-              </div>
-              <div class="dcma-criterion-desc">No negative float detected — schedule meets all deadline constraints</div>
-            </div>
-            <div class="dcma-criterion-status pass">Pass</div>
-          </div>
-
-          <div class="dcma-criterion">
-            <div class="dcma-status-icon warn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            </div>
-            <div class="dcma-criterion-info">
-              <div class="dcma-criterion-name">
-                High Duration
-                <svg class="dcma-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-              </div>
-              <div class="dcma-criterion-desc">3 activities exceed recommended 44 working day duration limit</div>
-            </div>
-            <div class="dcma-criterion-status warn">Warning — 3 activities</div>
-            <span class="dcma-fix-link">Review</span>
-          </div>
-
-          <div class="dcma-criterion">
-            <div class="dcma-status-icon pass">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <div class="dcma-criterion-info">
-              <div class="dcma-criterion-name">
-                Invalid Dates
-                <svg class="dcma-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-              </div>
-              <div class="dcma-criterion-desc">No out-of-range or invalid dates in the schedule</div>
-            </div>
-            <div class="dcma-criterion-status pass">Pass</div>
-          </div>
-
-          <div class="dcma-criterion">
-            <div class="dcma-status-icon pass">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <div class="dcma-criterion-info">
-              <div class="dcma-criterion-name">
-                Resources Assigned
-                <svg class="dcma-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-              </div>
-              <div class="dcma-criterion-desc">Resource allocation meets minimum coverage threshold</div>
-            </div>
-            <div class="dcma-criterion-status pass">Pass</div>
-          </div>
-
-          <div class="dcma-criterion">
-            <div class="dcma-status-icon pass">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <div class="dcma-criterion-info">
-              <div class="dcma-criterion-name">
-                Missed Tasks
-                <svg class="dcma-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-              </div>
-              <div class="dcma-criterion-desc">No in-progress tasks past their planned finish date</div>
-            </div>
-            <div class="dcma-criterion-status pass">Pass</div>
-          </div>
-
-          <div class="dcma-criterion">
-            <div class="dcma-status-icon pass">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <div class="dcma-criterion-info">
-              <div class="dcma-criterion-name">
-                Critical Path Test
-                <svg class="dcma-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-              </div>
-              <div class="dcma-criterion-desc">Critical path is valid and drives project completion date</div>
-            </div>
-            <div class="dcma-criterion-status pass">Pass</div>
-          </div>
-
-          <div class="dcma-criterion">
-            <div class="dcma-status-icon pass">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <div class="dcma-criterion-info">
-              <div class="dcma-criterion-name">
-                Critical Path Length Index
-                <svg class="dcma-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-              </div>
-              <div class="dcma-criterion-desc">CPLI ratio within acceptable bounds (> 0.95)</div>
-            </div>
-            <div class="dcma-criterion-status pass">Pass</div>
-          </div>
-
-          <div class="dcma-criterion">
-            <div class="dcma-status-icon pass">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <div class="dcma-criterion-info">
-              <div class="dcma-criterion-name">
-                Baseline Existence
-                <svg class="dcma-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-              </div>
-              <div class="dcma-criterion-desc">Approved baseline exists for schedule comparison</div>
-            </div>
-            <div class="dcma-criterion-status pass">Pass</div>
-          </div>
-
-          <div class="dcma-criterion">
-            <div class="dcma-status-icon pass">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <div class="dcma-criterion-info">
-              <div class="dcma-criterion-name">
-                Completed Logic
-                <svg class="dcma-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-              </div>
-              <div class="dcma-criterion-desc">Completed activities retain their logic relationships</div>
-            </div>
-            <div class="dcma-criterion-status pass">Pass</div>
-          </div>
-        </div>
+      <div class="dcma-trigger-info">
+        <div class="dcma-trigger-title">DCMA 14-Point Schedule Assessment</div>
+        <div class="dcma-trigger-subtitle">View detailed criteria results and explanations</div>
       </div>
+      <div class="dcma-trigger-stats">
+        <div class="dcma-stat"><div class="dot" style="background:var(--green);"></div> 10</div>
+        <div class="dcma-stat"><div class="dot" style="background:var(--amber);"></div> 3</div>
+        <div class="dcma-stat"><div class="dot" style="background:var(--red);"></div> 1</div>
+      </div>
+      <svg class="dcma-trigger-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
     </div>
 
-    <!-- Quick Actions -->
+    <!-- QUICK ACTIONS -->
     <div class="section-header">
       <div class="section-title">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
@@ -1796,40 +625,20 @@
     </div>
     <div class="quick-actions">
       <div class="quick-action-card">
-        <div class="quick-action-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
-        </div>
-        <div>
-          <div class="quick-action-text">Compare Reviews</div>
-          <div class="quick-action-desc">See what changed since last check</div>
-        </div>
+        <div class="quick-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></div>
+        <div><div class="quick-action-text">Compare Reviews</div><div class="quick-action-desc">See what changed</div></div>
       </div>
       <div class="quick-action-card">
-        <div class="quick-action-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-        </div>
-        <div>
-          <div class="quick-action-text">Schedule Auto Reviews</div>
-          <div class="quick-action-desc">Run checks daily or weekly</div>
-        </div>
+        <div class="quick-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <div><div class="quick-action-text">Schedule Auto Reviews</div><div class="quick-action-desc">Daily or weekly</div></div>
       </div>
       <div class="quick-action-card">
-        <div class="quick-action-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        </div>
-        <div>
-          <div class="quick-action-text">Export Full Report</div>
-          <div class="quick-action-desc">PDF with all findings and scores</div>
-        </div>
+        <div class="quick-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+        <div><div class="quick-action-text">Export Report</div><div class="quick-action-desc">PDF with all scores</div></div>
       </div>
       <div class="quick-action-card">
-        <div class="quick-action-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-        </div>
-        <div>
-          <div class="quick-action-text">Ask Plan Advisor</div>
-          <div class="quick-action-desc">Get help improving your schedule</div>
-        </div>
+        <div class="quick-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <div><div class="quick-action-text">Ask Plan Advisor</div><div class="quick-action-desc">Get expert help</div></div>
       </div>
     </div>
 

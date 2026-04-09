@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VisiLean — AI Review Flow Storyboard</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   /* ===== WIREFRAME NAV BAR ===== */
   .wf-nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
     background: #1e293b; height: 44px; display: flex; align-items: center;
-    padding: 0 20px; gap: 4px; font-family: 'Inter', sans-serif;
+    padding: 0 20px; gap: 4px; font-family: 'DM Sans', sans-serif;
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
   }
   .wf-nav-label {
@@ -31,31 +31,34 @@
   body { padding-top: 44px; }
 
   :root {
+    --bg: #f5f7fb;
+    --white: #fff;
+    --text: #1a2332;
+    --text-secondary: #556a82;
+    --text-muted: #8899ac;
+    --border: #d8e0ec;
+    --border-light: #eaeff6;
+    --green: #1a9a5a;
+    --green-light: #eef8f2;
+    --green-bg: #d4edda;
+    --amber: #c87f0a;
+    --amber-light: #fdf5e6;
+    --amber-bg: #fce8c3;
+    --red: #c53030;
+    --red-light: #fdf0f0;
+    --red-bg: #f8d7d7;
     --primary: #1a8cd8;
-    --primary-light: #e8f4fd;
+    --primary-light: #eaf2fb;
     --primary-dark: #1574b5;
-    --bg: #f8fafc;
-    --white: #ffffff;
-    --text: #1e293b;
-    --text-secondary: #64748b;
-    --text-muted: #94a3b8;
-    --border: #e2e8f0;
-    --border-light: #f1f5f9;
-    --green: #22c55e;
-    --green-light: #f0fdf4;
-    --green-bg: #dcfce7;
-    --amber: #f59e0b;
-    --amber-light: #fffbeb;
-    --red: #ef4444;
-    --red-light: #fef2f2;
-    --blue: #3b82f6;
+    --blue: #2b6cb0;
+    --blue-light: #ebf4ff;
+    --radius: 10px;
+    --radius-sm: 6px;
     --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
     --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
-    --radius: 12px;
-    --radius-sm: 8px;
   }
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:'Inter',-apple-system,sans-serif; background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased; }
+  body { font-family:'DM Sans',-apple-system,sans-serif; background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased; }
 
   /* Page layout */
   .page { max-width:960px; margin:0 auto; padding:40px 24px; }
@@ -92,62 +95,44 @@
     padding:14px 18px; border-bottom:1px solid var(--border);
     display:flex; align-items:center; justify-content:space-between;
   }
+  .panel-mock-header.header-blue { background:var(--primary-light); border-bottom-color:rgba(26,140,216,0.15); }
+  .panel-mock-header.header-amber { background:var(--amber-light); border-bottom-color:rgba(200,127,10,0.15); }
+  .panel-mock-header.header-green { background:var(--green-light); border-bottom-color:rgba(26,154,90,0.15); }
 
   .pmh-left { display:flex; align-items:center; gap:10px; }
   .pmh-icon {
-    width:28px; height:28px; border-radius:6px; background:#e0f2fe; color:#0284c7;
+    width:28px; height:28px; border-radius:6px; background:var(--primary-light); color:var(--primary);
     display:flex; align-items:center; justify-content:center;
   }
   .pmh-icon svg { width:14px; height:14px; }
   .pmh-title { font-size:14px; font-weight:600; color:var(--text); }
   .pmh-close { width:24px; height:24px; color:var(--text-muted); cursor:pointer; }
 
-  /* Score bar */
-  .panel-score-bar {
-    display:flex; align-items:center; gap:12px; padding:12px 18px;
-    border-bottom:1px solid var(--border-light);
-  }
-
-  .score-ring-small { position:relative; width:36px; height:36px; flex-shrink:0; }
-  .score-ring-small svg { width:36px; height:36px; transform:rotate(-90deg); }
-  .score-ring-small circle { fill:none; stroke-linecap:round; }
-  .score-ring-small .bg { stroke:var(--border-light); stroke-width:3; }
-  .score-ring-small .fill { stroke-width:3; }
-  .score-ring-val {
-    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
-    font-size:11px; font-weight:700;
-  }
-
-  .score-meta { flex:1; }
-  .score-meta-label { font-size:12px; font-weight:600; color:var(--text); }
-  .score-meta-sub { font-size:11px; color:var(--text-muted); margin-top:1px; }
-
   /* ===== STATE 1: TRIGGER ===== */
   .trigger-content { padding:18px; }
-  .trigger-empty {
-    text-align:center; padding:32px 20px;
-  }
+  .trigger-empty { text-align:left; padding:12px 0; }
+  .trigger-empty-top { display:flex; align-items:flex-start; gap:14px; margin-bottom:18px; }
   .trigger-empty-icon {
-    width:56px; height:56px; border-radius:50%; background:var(--primary-light);
-    display:flex; align-items:center; justify-content:center; margin:0 auto 16px;
+    width:44px; height:44px; border-radius:var(--radius-sm); background:var(--primary-light);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
     color:var(--primary);
   }
-  .trigger-empty-icon svg { width:28px; height:28px; }
-  .trigger-empty-title { font-size:15px; font-weight:600; margin-bottom:6px; }
-  .trigger-empty-desc { font-size:13px; color:var(--text-secondary); line-height:1.5; margin-bottom:20px; }
+  .trigger-empty-icon svg { width:22px; height:22px; }
+  .trigger-empty-title { font-size:15px; font-weight:600; margin-bottom:4px; }
+  .trigger-empty-desc { font-size:13px; color:var(--text-secondary); line-height:1.5; }
 
   .trigger-steps {
-    display:flex; justify-content:center; gap:24px; margin-bottom:24px;
+    display:flex; gap:16px; margin-bottom:20px;
   }
   .trigger-step {
-    display:flex; flex-direction:column; align-items:center; gap:6px; flex:1; max-width:120px;
+    display:flex; align-items:flex-start; gap:8px; flex:1;
   }
-  .trigger-step-icon {
-    width:36px; height:36px; border-radius:8px; background:var(--border-light);
-    display:flex; align-items:center; justify-content:center; color:var(--text-muted);
+  .trigger-step-num {
+    width:22px; height:22px; border-radius:50%; background:var(--border-light);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    font-size:11px; font-weight:600; color:var(--text-muted);
   }
-  .trigger-step-icon svg { width:18px; height:18px; }
-  .trigger-step-label { font-size:11px; color:var(--text-secondary); text-align:center; line-height:1.3; }
+  .trigger-step-label { font-size:12px; color:var(--text-secondary); line-height:1.4; }
 
   .btn {
     display:inline-flex; align-items:center; gap:8px; padding:10px 24px; border-radius:var(--radius-sm);
@@ -184,6 +169,21 @@
   .progress-result.fail { color:var(--red); }
   .progress-result.warn { color:var(--amber); }
 
+  /* Module progress */
+  .module-progress {
+    padding:0 18px 14px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+    font-size:11px; border-bottom:1px solid var(--border-light);
+  }
+  .module-progress-label { font-weight:600; color:var(--text-secondary); margin-right:2px; }
+  .module-tag {
+    display:inline-flex; align-items:center; gap:3px;
+    padding:3px 8px; border-radius:4px; font-size:11px; font-weight:500;
+  }
+  .module-tag.done { background:var(--green-light); color:var(--green); }
+  .module-tag.active { background:var(--primary-light); color:var(--primary); }
+  .module-tag.pending { background:var(--border-light); color:var(--text-muted); }
+  .module-arrow { color:var(--text-muted); font-size:10px; }
+
   /* Spinner */
   @keyframes spin { to { transform:rotate(360deg); } }
   .spinner {
@@ -205,7 +205,7 @@
     transition:width 0.5s ease-out;
   }
 
-  /* Badge states */
+  /* Badge states — text only, no sparklines */
   .badge-state {
     display:inline-flex; align-items:center; gap:7px; padding:5px 14px 5px 10px;
     border-radius:20px; border:1.5px solid; font-size:12px; margin-left:52px; margin-bottom:12px;
@@ -218,59 +218,48 @@
     width:14px; height:14px; border:2px solid rgba(26,140,216,0.2);
     border-top-color:var(--primary); border-radius:50%; animation:spin 0.8s linear infinite;
   }
-  .badge-state.amber { border-color:var(--amber); }
-  .badge-state.green { border-color:var(--green); }
+  .badge-state.amber { border-color:var(--amber); background:var(--amber-light); }
+  .badge-state.green { border-color:var(--green); background:var(--green-light); }
 
   .badge-label { font-weight:500; color:var(--text-secondary); }
   .badge-value { font-weight:700; }
 
   /* ===== STATE 3: RESULTS ===== */
-  .results-hero {
-    padding:20px 18px; text-align:center; border-bottom:1px solid var(--border-light);
-    background:linear-gradient(180deg, var(--amber-light) 0%, var(--white) 100%);
+  .results-status-header {
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 18px; border-bottom:1px solid var(--border-light);
+  }
+  .results-status-left {}
+  .results-status-title { font-size:15px; font-weight:600; color:var(--text); margin-bottom:3px; }
+  .results-status-sub { font-size:12px; color:var(--text-secondary); display:flex; align-items:center; gap:6px; }
+  .results-status-sub .change-tag {
+    display:inline-flex; align-items:center; gap:3px; padding:2px 8px;
+    border-radius:10px; background:var(--green-light); color:var(--green);
+    font-size:11px; font-weight:600;
+  }
+  .results-score-big {
+    font-size:36px; font-weight:700; color:var(--amber); line-height:1;
   }
 
-  .results-score-ring { position:relative; width:72px; height:72px; margin:0 auto 12px; }
-  .results-score-ring svg { width:72px; height:72px; transform:rotate(-90deg); }
-  .results-score-ring circle { fill:none; stroke-linecap:round; }
-  .results-score-ring .bg { stroke:var(--border-light); stroke-width:5; }
-  .results-score-ring .fill { stroke-width:5; }
-  .results-score-val {
-    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
-    font-size:22px; font-weight:700;
-  }
-
-  .results-title { font-size:14px; font-weight:600; margin-bottom:4px; }
-  .results-change {
-    display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:600;
-    padding:3px 10px; border-radius:12px;
-  }
-  .results-change.up { background:var(--green-bg); color:var(--green); }
-  .results-change svg { width:14px; height:14px; }
-
-  .results-summary {
-    display:flex; justify-content:center; gap:20px; margin-top:12px;
-  }
-  .results-stat { text-align:center; }
-  .results-stat-value { font-size:18px; font-weight:700; }
-  .results-stat-label { font-size:11px; color:var(--text-muted); }
-
-  .results-criteria { padding:16px 18px; }
-  .results-criteria-title {
+  /* Results table */
+  .results-table { padding:0 18px 8px; }
+  .results-table-title {
     font-size:11px; font-weight:600; color:var(--text-muted); text-transform:uppercase;
-    letter-spacing:0.3px; margin-bottom:10px;
+    letter-spacing:0.3px; padding:14px 0 10px;
   }
-  .results-row {
-    display:flex; align-items:center; gap:10px; padding:7px 0;
-    border-bottom:1px solid var(--border-light); font-size:12px;
+  .results-table table { width:100%; border-collapse:collapse; font-size:12px; }
+  .results-table th {
+    text-align:left; font-size:11px; font-weight:600; color:var(--text-muted);
+    text-transform:uppercase; letter-spacing:0.3px; padding:6px 0;
+    border-bottom:1px solid var(--border);
   }
-  .results-row:last-child { border-bottom:none; }
-  .results-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
-  .results-row-name { flex:1; color:var(--text); }
-  .results-row-status { font-weight:500; font-size:11px; }
-  .results-row-status.pass { color:var(--green); }
-  .results-row-status.fail { color:var(--red); }
-  .results-row-status.warn { color:var(--amber); }
+  .results-table th:last-child { text-align:right; }
+  .results-table td { padding:8px 0; border-bottom:1px solid var(--border-light); color:var(--text); }
+  .results-table td:last-child { text-align:right; font-weight:500; }
+  .results-table tr:last-child td { border-bottom:none; }
+  .status-pass { color:var(--green); font-weight:500; }
+  .status-warn { color:var(--amber); font-weight:500; }
+  .status-fail { color:var(--red); font-weight:500; }
 
   .results-cta {
     padding:14px 18px; border-top:1px solid var(--border);
@@ -282,31 +271,38 @@
   }
   .btn-outline:hover { border-color:var(--primary); color:var(--primary); }
 
-  /* ===== STATE 4: SCORE ANIMATION ===== */
-  .celebration {
-    text-align:center; padding:24px 18px;
+  /* ===== STATE 4: IMPROVED ===== */
+  .improvement-content { padding:18px; }
+  .improvement-header { display:flex; align-items:center; gap:14px; margin-bottom:18px; }
+  .improvement-score-block { text-align:left; }
+  .improvement-score-block .score-num { font-size:36px; font-weight:700; color:var(--green); line-height:1; }
+  .improvement-score-block .score-label { font-size:12px; color:var(--text-secondary); margin-top:2px; }
+  .improvement-delta {
+    display:inline-flex; align-items:center; gap:5px;
+    padding:6px 14px; border-radius:var(--radius-sm); background:var(--green-bg);
+    font-size:16px; font-weight:700; color:var(--green);
   }
-  @keyframes scoreUp {
-    0% { transform:scale(0.8); opacity:0; }
-    50% { transform:scale(1.1); }
-    100% { transform:scale(1); opacity:1; }
+  .improvement-meta { display:flex; gap:12px; margin-bottom:18px; }
+  .improvement-tag {
+    display:inline-flex; align-items:center; gap:4px; padding:4px 12px;
+    border-radius:16px; font-size:12px; font-weight:500;
   }
-  .celebration-score {
-    animation:scoreUp 0.6s ease-out;
-    font-size:48px; font-weight:700; color:var(--amber);
-    margin-bottom:8px;
-  }
-  .celebration-label {
-    font-size:14px; color:var(--text-secondary); margin-bottom:16px;
-  }
+  .improvement-tag.applied { background:var(--green-light); color:var(--green); border:1px solid rgba(26,154,90,0.15); }
+  .improvement-tag.remaining { background:var(--amber-light); color:var(--amber); border:1px solid rgba(200,127,10,0.15); }
 
-  @keyframes confettiFade {
-    0% { opacity:1; transform:translateY(0) scale(1); }
-    100% { opacity:0; transform:translateY(-20px) scale(1.5); }
+  /* Milestone proximity bar */
+  .milestone-bar {
+    padding:10px 14px; background:var(--green-light); border-radius:var(--radius-sm);
+    border:1px solid rgba(26,154,90,0.12); margin-bottom:4px;
   }
-  .confetti-dot {
-    display:inline-block; width:8px; height:8px; border-radius:50%;
-    margin:0 4px; animation:confettiFade 1s ease-out forwards;
+  .milestone-bar-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
+  .milestone-bar-label { font-size:12px; font-weight:600; color:var(--text); }
+  .milestone-bar-value { font-size:12px; font-weight:700; color:var(--green); }
+  .milestone-track {
+    height:6px; background:rgba(26,154,90,0.15); border-radius:3px; overflow:hidden;
+  }
+  .milestone-fill {
+    height:100%; border-radius:3px; background:var(--green);
   }
 
   /* Annotation labels */
@@ -374,7 +370,7 @@
     <div class="badge-state amber" style="border-style:dashed;">
       <svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
       <span class="badge-label">Plan Health:</span>
-      <span class="badge-value" style="color:var(--text-muted);">—</span>
+      <span class="badge-value" style="color:var(--text-muted);">--</span>
     </div>
 
     <div class="panel-mock">
@@ -387,31 +383,29 @@
       </div>
       <div class="trigger-content">
         <div class="trigger-empty">
-          <div class="trigger-empty-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-          </div>
-          <div class="trigger-empty-title">Check your schedule health</div>
-          <div class="trigger-empty-desc">
-            Run a DCMA 14-point assessment to find scheduling issues, logic gaps, and get actionable suggestions to improve your plan.
+          <div class="trigger-empty-top">
+            <div class="trigger-empty-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <div>
+              <div class="trigger-empty-title">Check your schedule health</div>
+              <div class="trigger-empty-desc">
+                Run a DCMA 14-point assessment to find scheduling issues, logic gaps, and get actionable suggestions to improve your plan.
+              </div>
+            </div>
           </div>
 
           <div class="trigger-steps">
             <div class="trigger-step">
-              <div class="trigger-step-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              </div>
+              <div class="trigger-step-num">1</div>
               <div class="trigger-step-label">We analyze your schedule</div>
             </div>
             <div class="trigger-step">
-              <div class="trigger-step-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
-              </div>
-              <div class="trigger-step-label">Get score &amp; findings</div>
+              <div class="trigger-step-num">2</div>
+              <div class="trigger-step-label">Get score and findings</div>
             </div>
             <div class="trigger-step">
-              <div class="trigger-step-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-              </div>
+              <div class="trigger-step-num">3</div>
               <div class="trigger-step-label">Apply fixes or ask advisor</div>
             </div>
           </div>
@@ -446,12 +440,26 @@
     </div>
 
     <div class="panel-mock">
-      <div class="panel-mock-header">
+      <div class="panel-mock-header header-blue">
         <div class="pmh-left">
-          <div class="pmh-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+          <div class="pmh-icon" style="background:rgba(26,140,216,0.15); color:var(--primary);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </div>
           <div class="pmh-title">Analyzing Schedule...</div>
         </div>
         <svg class="pmh-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </div>
+
+      <!-- Module-by-module progress -->
+      <div class="module-progress" style="padding-top:14px;">
+        <span class="module-progress-label">Modules:</span>
+        <span class="module-tag done">Gantt &#10003;</span>
+        <span class="module-arrow">&#8594;</span>
+        <span class="module-tag active"><span class="spinner" style="width:10px; height:10px; border-width:1.5px;"></span> Takt analyzing...</span>
+        <span class="module-arrow">&#8594;</span>
+        <span class="module-tag pending">Scheduler pending</span>
+        <span class="module-arrow">&#8594;</span>
+        <span class="module-tag pending">Table pending</span>
       </div>
 
       <div class="progress-list">
@@ -525,20 +533,20 @@
       <div class="step-number done">3</div>
       <div class="step-info">
         <div class="step-title">Results — Score & Findings</div>
-        <div class="step-desc">Score animates in, summary shows pass/warn/fail counts, with action CTAs.</div>
+        <div class="step-desc">Left-aligned status header with structured issue table and action CTAs.</div>
       </div>
     </div>
 
     <div class="badge-state amber">
-      <svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
       <span class="badge-label">Plan Health:</span>
       <span class="badge-value" style="color:var(--amber);">74</span>
     </div>
 
     <div class="panel-mock">
-      <div class="panel-mock-header">
+      <div class="panel-mock-header header-amber">
         <div class="pmh-left">
-          <div class="pmh-icon" style="background:var(--amber-light); color:var(--amber);">
+          <div class="pmh-icon" style="background:rgba(200,127,10,0.15); color:var(--amber);">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
           <div class="pmh-title">Review Complete</div>
@@ -546,59 +554,57 @@
         <svg class="pmh-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </div>
 
-      <!-- Score Hero -->
-      <div class="results-hero">
-        <div class="results-score-ring">
-          <svg viewBox="0 0 72 72">
-            <circle class="bg" cx="36" cy="36" r="30"/>
-            <circle class="fill" cx="36" cy="36" r="30" stroke="var(--amber)" stroke-dasharray="188.5" stroke-dashoffset="49"/>
-          </svg>
-          <span class="results-score-val" style="color:var(--amber);">74</span>
-        </div>
-        <div class="results-title">Scheduler CPM Score</div>
-        <div class="results-change up">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
-          +5 since last review
-        </div>
-        <div class="results-summary">
-          <div class="results-stat">
-            <div class="results-stat-value" style="color:var(--green);">10</div>
-            <div class="results-stat-label">Passed</div>
-          </div>
-          <div class="results-stat">
-            <div class="results-stat-value" style="color:var(--amber);">3</div>
-            <div class="results-stat-label">Warnings</div>
-          </div>
-          <div class="results-stat">
-            <div class="results-stat-value" style="color:var(--red);">1</div>
-            <div class="results-stat-label">Failed</div>
+      <!-- Left-aligned status header with score on right -->
+      <div class="results-status-header">
+        <div class="results-status-left">
+          <div class="results-status-title">Review complete — 5 issues found</div>
+          <div class="results-status-sub">
+            14 criteria checked
+            <span class="change-tag">+5 since last review</span>
           </div>
         </div>
+        <div class="results-score-big">74</div>
       </div>
 
-      <!-- Quick Results -->
-      <div class="results-criteria">
-        <div class="results-criteria-title">Issues Found</div>
-        <div class="results-row">
-          <div class="results-dot" style="background:var(--red);"></div>
-          <div class="results-row-name">Logic — Successors</div>
-          <div class="results-row-status fail">6 activities</div>
-        </div>
-        <div class="results-row">
-          <div class="results-dot" style="background:var(--amber);"></div>
-          <div class="results-row-name">Hard Constraints</div>
-          <div class="results-row-status warn">3 found</div>
-        </div>
-        <div class="results-row">
-          <div class="results-dot" style="background:var(--amber);"></div>
-          <div class="results-row-name">High Duration</div>
-          <div class="results-row-status warn">2 activities</div>
-        </div>
-        <div class="results-row">
-          <div class="results-dot" style="background:var(--amber);"></div>
-          <div class="results-row-name">Negative Float</div>
-          <div class="results-row-status warn">2 paths</div>
-        </div>
+      <!-- Structured results table -->
+      <div class="results-table">
+        <div class="results-table-title">Issues Found</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Criterion</th>
+              <th>Status</th>
+              <th>Count</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Logic — Successors</td>
+              <td class="status-fail">Fail</td>
+              <td class="status-fail">6</td>
+            </tr>
+            <tr>
+              <td>Hard Constraints</td>
+              <td class="status-warn">Warning</td>
+              <td class="status-warn">3</td>
+            </tr>
+            <tr>
+              <td>High Duration</td>
+              <td class="status-warn">Warning</td>
+              <td class="status-warn">2</td>
+            </tr>
+            <tr>
+              <td>Negative Float</td>
+              <td class="status-warn">Warning</td>
+              <td class="status-warn">2</td>
+            </tr>
+            <tr>
+              <td>High Float</td>
+              <td class="status-warn">Warning</td>
+              <td class="status-warn">4</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
       <!-- CTAs -->
@@ -623,7 +629,7 @@
       <div class="step-number done">4</div>
       <div class="step-info">
         <div class="step-title">Score Improvement — After Applying Fixes</div>
-        <div class="step-desc">Score updates in real-time as suggestions are applied. Celebration when milestones hit.</div>
+        <div class="step-desc">Score updates as suggestions are applied. Simple delta counter and milestone proximity bar.</div>
       </div>
     </div>
 
@@ -635,49 +641,44 @@
     </div>
 
     <div class="panel-mock">
-      <div class="panel-mock-header">
+      <div class="panel-mock-header header-green">
         <div class="pmh-left">
-          <div class="pmh-icon" style="background:var(--green-light); color:var(--green);">
+          <div class="pmh-icon" style="background:rgba(26,154,90,0.15); color:var(--green);">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
           </div>
-          <div class="pmh-title">Great improvement!</div>
+          <div class="pmh-title">Score improved</div>
         </div>
         <svg class="pmh-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </div>
 
-      <div class="celebration">
-        <div>
-          <span class="confetti-dot" style="background:var(--green); animation-delay:0s;"></span>
-          <span class="confetti-dot" style="background:var(--amber); animation-delay:0.1s;"></span>
-          <span class="confetti-dot" style="background:var(--primary); animation-delay:0.2s;"></span>
-          <span class="confetti-dot" style="background:var(--green); animation-delay:0.3s;"></span>
-          <span class="confetti-dot" style="background:var(--blue); animation-delay:0.4s;"></span>
+      <div class="improvement-content">
+        <!-- Left-aligned score + delta -->
+        <div class="improvement-header">
+          <div class="improvement-score-block">
+            <div class="score-num">89</div>
+            <div class="score-label">Scheduler CPM Score</div>
+          </div>
+          <div class="improvement-delta">+15</div>
         </div>
-        <div class="celebration-score">89</div>
-        <div class="celebration-label">Scheduler CPM Score</div>
-        <div class="results-change up" style="margin-bottom:20px;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
-          +15 points from applied fixes
-        </div>
-        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-          <span style="display:inline-flex; align-items:center; gap:4px; padding:4px 12px; background:var(--green-light); border:1px solid rgba(34,197,94,0.2); border-radius:16px; font-size:12px; font-weight:500; color:var(--green);">
+
+        <!-- Applied / remaining tags -->
+        <div class="improvement-meta">
+          <span class="improvement-tag applied">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px; height:14px;"><polyline points="20 6 9 17 4 12"/></svg>
             3 suggestions applied
           </span>
-          <span style="display:inline-flex; align-items:center; gap:4px; padding:4px 12px; background:var(--amber-light); border:1px solid rgba(245,158,11,0.2); border-radius:16px; font-size:12px; font-weight:500; color:var(--amber);">
-            2 remaining
-          </span>
+          <span class="improvement-tag remaining">2 remaining</span>
         </div>
-      </div>
 
-      <div style="padding:16px 18px; border-top:1px solid var(--border-light);">
-        <div style="display:flex; align-items:center; gap:8px; padding:10px 14px; background:var(--green-light); border-radius:var(--radius-sm); border:1px solid rgba(34,197,94,0.15);">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" style="width:20px; height:20px; flex-shrink:0;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-          <div style="flex:1;">
-            <div style="font-size:13px; font-weight:600; color:var(--text);">Nearing Excellent Health</div>
-            <div style="font-size:11px; color:var(--text-secondary); margin-top:1px;">Score 90+ to earn the "Excellent Schedule Health" badge</div>
+        <!-- Compact milestone proximity bar -->
+        <div class="milestone-bar">
+          <div class="milestone-bar-top">
+            <div class="milestone-bar-label">1 point from Excellent Health</div>
+            <div class="milestone-bar-value">89 / 90</div>
           </div>
-          <div style="font-size:18px; font-weight:700; color:var(--green);">1 pt away</div>
+          <div class="milestone-track">
+            <div class="milestone-fill" style="width:98.9%;"></div>
+          </div>
         </div>
       </div>
 
