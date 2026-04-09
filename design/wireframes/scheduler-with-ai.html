@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VisiLean — Scheduler with AI Integration</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== WIREFRAME NAV BAR ===== */
+  .wf-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+    background: #1e293b; height: 44px; display: flex; align-items: center;
+    padding: 0 20px; gap: 4px; font-family: 'Inter', sans-serif;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .wf-nav-label {
+    font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.4);
+    text-transform: uppercase; letter-spacing: 0.5px; margin-right: 12px;
+    white-space: nowrap;
+  }
+  .wf-nav a {
+    display: flex; align-items: center; gap: 6px; padding: 6px 14px;
+    border-radius: 8px; font-size: 12px; font-weight: 500;
+    color: rgba(255,255,255,0.65); text-decoration: none;
+    transition: all 0.15s; white-space: nowrap;
+  }
+  .wf-nav a:hover { background: rgba(255,255,255,0.1); color: white; }
+  .wf-nav a.active { background: #1a8cd8; color: white; font-weight: 600; }
+  .wf-nav a svg { width: 14px; height: 14px; flex-shrink: 0; }
+  .wf-nav-sep { width: 1px; height: 20px; background: rgba(255,255,255,0.1); margin: 0 8px; }
+  body { padding-top: 44px; }
+
+  :root {
+    --primary: #1a8cd8;
+    --primary-light: #e8f4fd;
+    --primary-dark: #1574b5;
+    --bg: #f8fafc;
+    --white: #ffffff;
+    --text: #1e293b;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+    --border: #e2e8f0;
+    --border-light: #f1f5f9;
+    --green: #22c55e;
+    --green-light: #f0fdf4;
+    --amber: #f59e0b;
+    --amber-light: #fffbeb;
+    --amber-bg: #fef3c7;
+    --red: #ef4444;
+    --red-light: #fef2f2;
+    --blue: #3b82f6;
+    --blue-light: #eff6ff;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 8px rgba(0,0,0,0.08);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-xs: 6px;
+    --sidebar-w: 220px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',-apple-system,sans-serif; background:var(--bg); color:var(--text); display:flex; min-height:100vh; -webkit-font-smoothing:antialiased; }
+
+  /* ===== SIDEBAR ===== */
+  .sidebar {
+    width:var(--sidebar-w); background:var(--white); border-right:1px solid var(--border);
+    display:flex; flex-direction:column; position:fixed; top:0; left:0; bottom:0; z-index:100; overflow-y:auto;
+  }
+  .sidebar-brand { padding:16px 16px 12px; display:flex; align-items:center; gap:10px; border-bottom:1px solid var(--border-light); }
+  .sidebar-brand-logo { width:32px; height:32px; background:var(--primary); border-radius:8px; display:flex; align-items:center; justify-content:center; color:white; font-weight:700; font-size:14px; }
+  .sidebar-brand-text { font-size:13px; color:var(--text-secondary); font-weight:500; }
+  .sidebar-section-label { font-size:11px; font-weight:600; color:var(--primary); text-transform:uppercase; letter-spacing:0.5px; padding:16px 16px 8px; }
+  .sidebar-nav { padding:4px 8px; flex:1; }
+  .sidebar-item {
+    display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:var(--radius-xs);
+    font-size:13px; color:var(--text-secondary); cursor:pointer; transition:all 0.15s;
+    text-decoration:none; position:relative;
+  }
+  .sidebar-item:hover { background:var(--border-light); color:var(--text); }
+  .sidebar-item.active { background:var(--primary); color:white; }
+  .sidebar-item svg { width:18px; height:18px; flex-shrink:0; }
+  .sidebar-item.active svg { color:white; }
+  .sidebar-divider { height:1px; background:var(--border); margin:8px 16px; }
+
+  /* AI Hub nav with health dot */
+  .sidebar-item .health-dot {
+    width:8px; height:8px; border-radius:50%; position:absolute; right:12px; top:50%; transform:translateY(-50%);
+    box-shadow:0 0 0 3px rgba(245,158,11,0.2);
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+  .health-dot { animation:pulse 2s infinite; }
+
+  /* ===== HEADER ===== */
+  .header {
+    height:52px; background:var(--white); border-bottom:1px solid var(--border);
+    display:flex; align-items:center; justify-content:space-between; padding:0 24px;
+    position:sticky; top:0; z-index:50;
+  }
+  .header-left { display:flex; align-items:center; gap:16px; }
+  .header-date { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text-secondary); }
+  .header-date svg { width:16px; height:16px; color:var(--text-muted); }
+  .header-nav-arrows { display:flex; align-items:center; gap:2px; }
+  .header-nav-arrows button {
+    width:28px; height:28px; border:1px solid var(--border); border-radius:4px; background:var(--white);
+    color:var(--text-muted); display:flex; align-items:center; justify-content:center; cursor:pointer;
+  }
+  .header-nav-arrows button:hover { border-color:var(--primary); color:var(--primary); }
+  .header-nav-arrows button svg { width:14px; height:14px; }
+  .header-filter { display:flex; align-items:center; gap:8px; padding:6px 14px; border:1px solid var(--border); border-radius:20px; font-size:13px; color:var(--text-muted); cursor:pointer; }
+  .header-right { display:flex; align-items:center; gap:12px; }
+  .header-btn {
+    display:flex; align-items:center; gap:6px; padding:6px 12px; border:1px solid var(--border);
+    border-radius:var(--radius-xs); background:var(--white); font-size:12px; color:var(--text-secondary); cursor:pointer;
+  }
+  .header-btn:hover { border-color:var(--primary); color:var(--primary); }
+  .header-btn svg { width:14px; height:14px; }
+
+  /* ===== MAIN ===== */
+  .main { margin-left:var(--sidebar-w); flex:1; display:flex; flex-direction:column; min-height:100vh; }
+
+  /* ===== MODULE TOOLBAR ===== */
+  .module-toolbar {
+    height:44px; background:var(--white); border-bottom:1px solid var(--border);
+    display:flex; align-items:center; justify-content:space-between; padding:0 16px; flex-shrink:0;
+  }
+  .toolbar-left { display:flex; align-items:center; gap:12px; }
+  .toolbar-label { font-size:13px; color:var(--text-secondary); font-weight:500; }
+  .toolbar-chip {
+    display:flex; align-items:center; gap:6px; padding:4px 12px; border-radius:16px;
+    background:var(--primary); color:white; font-size:12px; font-weight:600;
+  }
+  .toolbar-chip svg { width:14px; height:14px; }
+  .toolbar-sep { width:1px; height:20px; background:var(--border); }
+  .toolbar-icon-group { display:flex; gap:2px; }
+  .toolbar-icon-btn {
+    width:30px; height:30px; border-radius:var(--radius-xs); border:1px solid var(--border);
+    background:var(--white); display:flex; align-items:center; justify-content:center;
+    cursor:pointer; color:var(--text-muted); transition:all 0.15s;
+  }
+  .toolbar-icon-btn:hover { border-color:var(--primary); color:var(--primary); }
+  .toolbar-icon-btn svg { width:15px; height:15px; }
+
+  .toolbar-right { display:flex; align-items:center; gap:10px; }
+
+  /* ===== PLAN HEALTH BADGE ===== */
+  .health-badge {
+    display:flex; align-items:center; gap:7px; padding:5px 14px 5px 10px;
+    border-radius:20px; background:var(--white); border:1.5px solid var(--amber);
+    cursor:pointer; transition:all 0.2s; user-select:none;
+  }
+  .health-badge:hover { background:var(--amber-light); box-shadow:0 0 0 3px rgba(245,158,11,0.1); }
+  .health-badge-shield { width:18px; height:18px; color:var(--amber); }
+  .health-badge-text { font-size:12px; font-weight:500; color:var(--text-secondary); }
+  .health-badge-score { font-size:13px; font-weight:700; color:var(--amber); }
+  .health-badge-sparkline { display:flex; align-items:flex-end; gap:1px; height:14px; }
+  .health-badge-sparkline span { width:3px; border-radius:1px; background:var(--amber); opacity:0.3; }
+  .health-badge-sparkline span:last-child { opacity:0.8; }
+  .health-badge-arrow { width:14px; height:14px; color:var(--text-muted); }
+
+  .commit-btn {
+    display:flex; align-items:center; gap:6px; padding:6px 14px; border-radius:var(--radius-xs);
+    border:1px solid var(--border); background:var(--white); font-size:12px; font-weight:500;
+    color:var(--text-secondary); cursor:pointer;
+  }
+  .commit-btn svg { width:14px; height:14px; }
+  .commit-btn:hover { border-color:var(--primary); color:var(--primary); }
+
+  /* ===== NUDGE BANNER ===== */
+  .nudge-banner {
+    display:flex; align-items:center; gap:12px; padding:10px 20px;
+    background:linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border-bottom:1px solid rgba(245,158,11,0.15);
+    animation:slideDown 0.3s ease-out;
+  }
+  @keyframes slideDown { from { transform:translateY(-100%); opacity:0; } to { transform:translateY(0); opacity:1; } }
+
+  .nudge-icon {
+    width:28px; height:28px; border-radius:50%; background:rgba(245,158,11,0.15);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .nudge-icon svg { width:16px; height:16px; color:var(--amber); }
+  .nudge-text { flex:1; font-size:13px; color:var(--text); line-height:1.4; }
+  .nudge-text strong { font-weight:600; }
+  .nudge-actions { display:flex; gap:8px; flex-shrink:0; }
+  .nudge-btn {
+    padding:6px 14px; border-radius:var(--radius-xs); font-size:12px; font-weight:600;
+    cursor:pointer; border:none; transition:all 0.15s;
+  }
+  .nudge-btn.primary { background:var(--primary); color:white; }
+  .nudge-btn.primary:hover { background:var(--primary-dark); }
+  .nudge-btn.dismiss { background:transparent; color:var(--text-muted); padding:6px 8px; }
+  .nudge-btn.dismiss:hover { color:var(--text-secondary); }
+
+  /* ===== SCHEDULE GRID ===== */
+  .schedule-area { flex:1; display:flex; flex-direction:column; overflow:hidden; background:var(--white); }
+
+  .schedule-timeline-header {
+    display:flex; border-bottom:1px solid var(--border); flex-shrink:0;
+  }
+  .schedule-name-col {
+    width:260px; flex-shrink:0; border-right:1px solid var(--border);
+    display:flex; flex-direction:column;
+  }
+  .schedule-name-header {
+    height:52px; display:flex; align-items:flex-end; padding:0 16px 8px;
+    font-size:11px; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.3px;
+  }
+  .timeline-header-row {
+    flex:1; display:flex;
+  }
+  .timeline-month-row {
+    display:flex; height:22px; border-bottom:1px solid var(--border-light);
+  }
+  .timeline-month {
+    font-size:11px; font-weight:600; color:var(--text-muted); padding:4px 0;
+    text-align:center; border-right:1px solid var(--border-light);
+  }
+  .timeline-week-row { display:flex; height:30px; }
+  .timeline-week {
+    flex:1; min-width:180px; text-align:center; font-size:12px; font-weight:600;
+    color:var(--text-secondary); border-right:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  /* Schedule body */
+  .schedule-body { flex:1; display:flex; overflow:auto; position:relative; }
+  .schedule-names { width:260px; flex-shrink:0; border-right:1px solid var(--border); }
+  .schedule-grid-area { flex:1; position:relative; }
+
+  /* Grid lines */
+  .grid-lines {
+    position:absolute; inset:0;
+    background:repeating-linear-gradient(90deg, transparent, transparent 179px, var(--border-light) 179px, var(--border-light) 180px);
+  }
+
+  /* Today line */
+  .today-line {
+    position:absolute; top:0; bottom:0; left:310px; width:2px; background:var(--red); z-index:5;
+  }
+
+  /* Group rows */
+  .group-header {
+    display:flex; align-items:center; gap:8px; padding:10px 16px;
+    background:var(--border-light); border-bottom:1px solid var(--border);
+    font-size:13px; font-weight:600; color:var(--text); cursor:pointer;
+  }
+  .group-header svg { width:16px; height:16px; color:var(--text-muted); }
+  .group-header:hover { background:#eef2f7; }
+
+  .person-row {
+    display:flex; align-items:center; gap:10px; padding:10px 16px 10px 32px;
+    border-bottom:1px solid var(--border-light); font-size:13px; color:var(--text-secondary);
+    height:50px; position:relative; transition:background 0.1s;
+  }
+  .person-row:hover { background:var(--border-light); }
+  .person-icon { width:20px; height:20px; color:var(--text-muted); }
+
+  /* Row with AI issue indicator */
+  .person-row.has-issue {
+    border-left:3px solid var(--amber);
+  }
+  .person-row.has-issue::after {
+    content:'';
+    position:absolute; right:8px; top:50%; transform:translateY(-50%);
+    width:6px; height:6px; border-radius:50%; background:var(--amber);
+  }
+
+  /* Issue tooltip */
+  .issue-tooltip {
+    position:absolute; right:24px; top:50%; transform:translateY(-50%);
+    background:var(--white); border:1px solid var(--border); border-radius:var(--radius-sm);
+    padding:8px 12px; box-shadow:var(--shadow-md); z-index:20; width:220px;
+    display:none;
+  }
+  .person-row.has-issue:hover .issue-tooltip { display:block; }
+
+  .issue-tooltip-header {
+    display:flex; align-items:center; gap:6px; font-size:11px; font-weight:600;
+    color:var(--amber); margin-bottom:4px;
+  }
+  .issue-tooltip-header svg { width:14px; height:14px; }
+  .issue-tooltip-text { font-size:12px; color:var(--text-secondary); line-height:1.4; }
+  .issue-tooltip-link { font-size:11px; color:var(--primary); font-weight:500; margin-top:6px; display:block; cursor:pointer; }
+
+  /* Gantt bars in grid */
+  .gantt-bar {
+    position:absolute; height:24px; border-radius:4px; top:50%; transform:translateY(-50%);
+  }
+  .gantt-bar.blue { background:var(--primary); opacity:0.7; }
+  .gantt-bar.green { background:var(--green); opacity:0.6; }
+  .gantt-bar.amber { background:var(--amber); opacity:0.6; }
+  .gantt-bar.light { background:var(--border); }
+
+  /* Grid row backgrounds */
+  .grid-row {
+    height:50px; border-bottom:1px solid var(--border-light); position:relative;
+  }
+  .grid-row.group-bg { background:var(--border-light); height:42px; }
+
+  /* ===== BOTTOM TOOLBAR ===== */
+  .bottom-toolbar {
+    height:40px; background:var(--white); border-top:1px solid var(--border);
+    display:flex; align-items:center; padding:0 16px; gap:8px; flex-shrink:0;
+  }
+  .bottom-select {
+    padding:4px 10px; border:1px solid var(--border); border-radius:4px;
+    font-size:12px; color:var(--text-secondary); background:var(--white); cursor:pointer;
+  }
+  .bottom-zoom { display:flex; align-items:center; gap:4px; }
+  .bottom-zoom button {
+    width:26px; height:26px; border:1px solid var(--border); border-radius:4px;
+    background:var(--white); color:var(--text-muted); display:flex; align-items:center;
+    justify-content:center; cursor:pointer; font-size:14px;
+  }
+  .bottom-zoom span { font-size:12px; color:var(--text-secondary); padding:0 4px; }
+  .bottom-nav { display:flex; gap:2px; margin-left:auto; }
+  .bottom-nav button {
+    padding:4px 10px; border:1px solid var(--border); border-radius:4px;
+    background:var(--white); font-size:12px; color:var(--text-secondary); cursor:pointer;
+  }
+  .bottom-nav button:hover { border-color:var(--primary); color:var(--primary); }
+  .bottom-nav button.today { font-weight:600; }
+
+  /* Live connection indicator */
+  .live-indicator {
+    display:flex; align-items:center; gap:6px; margin-left:auto; font-size:11px; color:var(--text-muted);
+  }
+  .live-dot { width:8px; height:8px; border-radius:50%; background:var(--green); animation:pulse 2s infinite; }
+</style>
+</head>
+<body>
+
+<!-- WIREFRAME NAVIGATION -->
+<nav class="wf-nav">
+  <span class="wf-nav-label">Wireframes</span>
+  <a href="plan-health-hub.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Plan Health Hub
+  </a>
+  <a href="ai-side-panel.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="14" y="3" width="7" height="18" rx="1"/><path d="M3 8h7M3 12h5M3 16h7"/></svg>
+    Side Panel
+  </a>
+  <a href="scheduler-with-ai.html" class="active">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    Scheduler + AI
+  </a>
+  <div class="wf-nav-sep"></div>
+  <a href="review-flow.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+    Review Flow
+  </a>
+  <a href="first-time-experience.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+    FTE & Education
+  </a>
+</nav>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-brand">
+    <div class="sidebar-brand-logo">V</div>
+    <div class="sidebar-brand-text">Pre-Sales Workspace</div>
+  </div>
+  <div class="sidebar-section-label">Project</div>
+  <div class="sidebar-nav">
+    <a class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+    <a class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Tile View</a>
+    <a class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>Constraint Log</a>
+    <a class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>Notification</a>
+    <a class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>Takt Visualizer</a>
+    <a class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>BIM</a>
+    <a class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>Visilean Maps</a>
+    <a class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Template Manager</a>
+    <a class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18M3 8h18M3 13h12M3 18h8"/></svg>New Table View</a>
+    <a class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h9M8 18h5M3 6h.01M3 12h.01M3 18h.01"/></svg>New Gantt View</a>
+    <a class="sidebar-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>New Scheduler</a>
+    <a class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/></svg>Split View</a>
+
+    <div class="sidebar-divider"></div>
+
+    <a class="sidebar-item" style="position:relative;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+      Plan Health Hub
+      <span class="health-dot" style="background:var(--amber);"></span>
+    </a>
+  </div>
+  <div class="sidebar-section-label" style="color:var(--text-muted);">Others</div>
+  <div class="sidebar-nav">
+    <a class="sidebar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>More</a>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- App Header -->
+  <div class="header">
+    <div class="header-left">
+      <div class="header-date">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <div class="header-nav-arrows">
+          <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+        </div>
+        30/03/2026 - 14/05/2026
+        <div class="header-nav-arrows">
+          <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
+      </div>
+      <div class="header-filter">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+        Global Filter
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="header-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Export
+      </div>
+    </div>
+  </div>
+
+  <!-- Module Toolbar -->
+  <div class="module-toolbar">
+    <div class="toolbar-left">
+      <span class="toolbar-label">Group:</span>
+      <span class="toolbar-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="8.5" cy="7" r="4"/></svg>
+        User
+      </span>
+      <div class="toolbar-sep"></div>
+      <div class="toolbar-icon-group">
+        <div class="toolbar-icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div>
+        <div class="toolbar-icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+        <div class="toolbar-icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+        <div class="toolbar-icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 3H3v18"/><path d="M21 9H9v12"/></svg></div>
+      </div>
+      <div class="toolbar-sep"></div>
+      <div class="toolbar-icon-btn" style="gap:4px; width:auto; padding:0 10px; font-size:12px; font-weight:500; color:var(--text-secondary);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px; height:14px;"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Custom
+      </div>
+    </div>
+    <div class="toolbar-right">
+      <!-- PLAN HEALTH BADGE -->
+      <div class="health-badge">
+        <svg class="health-badge-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span class="health-badge-text">Plan Health:</span>
+        <span class="health-badge-score">74</span>
+        <div class="health-badge-sparkline">
+          <span style="height:35%"></span>
+          <span style="height:50%"></span>
+          <span style="height:45%"></span>
+          <span style="height:60%"></span>
+          <span style="height:74%"></span>
+        </div>
+        <svg class="health-badge-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+
+      <div class="toolbar-sep"></div>
+
+      <div class="commit-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+        Commit
+      </div>
+    </div>
+  </div>
+
+  <!-- AI INSIGHT NUDGE BANNER -->
+  <div class="nudge-banner">
+    <div class="nudge-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+    </div>
+    <div class="nudge-text">
+      <strong>3 activities in this schedule have no predecessors.</strong>
+      Run a health check to find and fix logic gaps that may affect your critical path.
+    </div>
+    <div class="nudge-actions">
+      <button class="nudge-btn primary">Run Check</button>
+      <button class="nudge-btn dismiss">Dismiss</button>
+    </div>
+  </div>
+
+  <!-- SCHEDULE AREA -->
+  <div class="schedule-area">
+    <!-- Timeline Header -->
+    <div class="schedule-timeline-header">
+      <div class="schedule-name-col">
+        <div class="schedule-name-header"></div>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column;">
+        <div class="timeline-month-row">
+          <div class="timeline-month" style="flex:1;">Mar 2026</div>
+          <div class="timeline-month" style="flex:3;">Apr 2026</div>
+        </div>
+        <div class="timeline-week-row">
+          <div class="timeline-week">Week 10</div>
+          <div class="timeline-week">Week 11</div>
+          <div class="timeline-week">Week 12</div>
+          <div class="timeline-week">Week 13</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Schedule Body -->
+    <div class="schedule-body">
+      <!-- Names Column -->
+      <div class="schedule-names">
+        <div class="group-header">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px; color:var(--text-muted);"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="8.5" cy="7" r="4"/></svg>
+          Concrete Firm
+        </div>
+        <div class="person-row">
+          <svg class="person-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Dhvanil Chothani
+        </div>
+        <div class="person-row has-issue">
+          <svg class="person-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Jash Kansara
+          <!-- Issue tooltip on hover -->
+          <div class="issue-tooltip">
+            <div class="issue-tooltip-header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Plan Advisor
+            </div>
+            <div class="issue-tooltip-text">2 activities assigned to Jash have no predecessor links.</div>
+            <span class="issue-tooltip-link">View suggestions &rarr;</span>
+          </div>
+        </div>
+        <div class="person-row">
+          <svg class="person-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Mohammad Zakaria
+        </div>
+
+        <div class="group-header">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px; color:var(--text-muted);"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="8.5" cy="7" r="4"/></svg>
+          Default
+        </div>
+        <div class="person-row">
+          <svg class="person-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Aanchal Arora
+        </div>
+        <div class="person-row">
+          <svg class="person-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          James Ellis
+        </div>
+        <div class="person-row has-issue">
+          <svg class="person-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Pracheta Acharya
+          <div class="issue-tooltip">
+            <div class="issue-tooltip-header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Plan Advisor
+            </div>
+            <div class="issue-tooltip-text">1 activity has negative float (-2 days). May miss deadline.</div>
+            <span class="issue-tooltip-link">View suggestions &rarr;</span>
+          </div>
+        </div>
+        <div class="person-row">
+          <svg class="person-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Ujjval Trivedi
+        </div>
+        <div class="person-row">
+          <svg class="person-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Vikas Patel
+        </div>
+      </div>
+
+      <!-- Grid Area -->
+      <div class="schedule-grid-area">
+        <div class="grid-lines"></div>
+        <div class="today-line"></div>
+
+        <!-- Simulated gantt bars -->
+        <div class="grid-row group-bg"></div>
+        <div class="grid-row"><div class="gantt-bar blue" style="left:40px; width:120px;"></div></div>
+        <div class="grid-row"><div class="gantt-bar amber" style="left:200px; width:90px;"></div><div class="gantt-bar blue" style="left:350px; width:60px;"></div></div>
+        <div class="grid-row"><div class="gantt-bar green" style="left:100px; width:150px;"></div></div>
+        <div class="grid-row group-bg"></div>
+        <div class="grid-row"><div class="gantt-bar blue" style="left:20px; width:100px;"></div></div>
+        <div class="grid-row"><div class="gantt-bar green" style="left:180px; width:130px;"></div></div>
+        <div class="grid-row"><div class="gantt-bar amber" style="left:250px; width:80px;"></div></div>
+        <div class="grid-row"><div class="gantt-bar blue" style="left:60px; width:200px;"></div></div>
+        <div class="grid-row"><div class="gantt-bar light" style="left:380px; width:100px;"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom toolbar -->
+  <div class="bottom-toolbar">
+    <select class="bottom-select"><option>Weekly</option></select>
+    <div class="bottom-zoom">
+      <button>-</button>
+      <span>100%</span>
+      <button>+</button>
+    </div>
+    <div class="bottom-nav">
+      <button>|&lt;</button>
+      <button>&lt;</button>
+      <button>&gt;</button>
+      <button class="today">Today</button>
+      <button>&gt;|</button>
+    </div>
+    <div class="live-indicator">
+      <span class="live-dot"></span>
+      Live
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

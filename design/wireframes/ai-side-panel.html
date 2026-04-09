@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VisiLean — AI Side Panel (In-Context Spoke)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== WIREFRAME NAV BAR ===== */
+  .wf-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+    background: #1e293b; height: 44px; display: flex; align-items: center;
+    padding: 0 20px; gap: 4px; font-family: 'Inter', sans-serif;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .wf-nav-label {
+    font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.4);
+    text-transform: uppercase; letter-spacing: 0.5px; margin-right: 12px;
+    white-space: nowrap;
+  }
+  .wf-nav a {
+    display: flex; align-items: center; gap: 6px; padding: 6px 14px;
+    border-radius: 8px; font-size: 12px; font-weight: 500;
+    color: rgba(255,255,255,0.65); text-decoration: none;
+    transition: all 0.15s; white-space: nowrap;
+  }
+  .wf-nav a:hover { background: rgba(255,255,255,0.1); color: white; }
+  .wf-nav a.active { background: #1a8cd8; color: white; font-weight: 600; }
+  .wf-nav a svg { width: 14px; height: 14px; flex-shrink: 0; }
+  .wf-nav-sep { width: 1px; height: 20px; background: rgba(255,255,255,0.1); margin: 0 8px; }
+  body { padding-top: 44px; }
+
+  :root {
+    --primary: #1a8cd8;
+    --primary-light: #e8f4fd;
+    --primary-dark: #1574b5;
+    --bg: #f8fafc;
+    --white: #ffffff;
+    --text: #1e293b;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+    --border: #e2e8f0;
+    --border-light: #f1f5f9;
+    --green: #22c55e;
+    --green-light: #f0fdf4;
+    --green-bg: #dcfce7;
+    --amber: #f59e0b;
+    --amber-light: #fffbeb;
+    --amber-bg: #fef3c7;
+    --red: #ef4444;
+    --red-light: #fef2f2;
+    --red-bg: #fecaca;
+    --blue: #3b82f6;
+    --blue-light: #eff6ff;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07);
+    --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.1);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-xs: 6px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== LAYOUT: Simulated module view + side panel ===== */
+  .layout {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* Simulated Gantt/Scheduler background */
+  .module-view {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .module-toolbar {
+    height: 48px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    flex-shrink: 0;
+  }
+
+  .toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .toolbar-group-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .toolbar-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 16px;
+    background: var(--primary);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .toolbar-chip svg { width: 14px; height: 14px; }
+
+  .toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .toolbar-icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--border);
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: all 0.15s;
+  }
+
+  .toolbar-icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .toolbar-icon-btn svg { width: 16px; height: 16px; }
+
+  /* ===== PLAN HEALTH BADGE (Toolbar) ===== */
+  .health-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    background: var(--white);
+    border: 1.5px solid var(--amber);
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .health-badge:hover {
+    background: var(--amber-light);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+  }
+
+  .health-badge.active {
+    background: var(--amber-light);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(26, 140, 216, 0.15);
+  }
+
+  .health-badge-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--amber);
+  }
+
+  .health-badge-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .health-badge-score {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--amber);
+  }
+
+  .health-badge-arrow {
+    width: 14px;
+    height: 14px;
+    color: var(--text-muted);
+    transition: transform 0.2s;
+  }
+
+  .health-badge.active .health-badge-arrow { transform: rotate(180deg); }
+
+  /* Simulated schedule grid */
+  .module-content {
+    flex: 1;
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .schedule-grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.3;
+    background:
+      repeating-linear-gradient(90deg, transparent, transparent 199px, var(--border) 199px, var(--border) 200px),
+      repeating-linear-gradient(0deg, transparent, transparent 49px, var(--border-light) 49px, var(--border-light) 50px);
+  }
+
+  .schedule-header {
+    height: 60px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-end;
+    padding: 0 16px 8px;
+    gap: 0;
+  }
+
+  .schedule-week {
+    width: 200px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border-right: 1px solid var(--border);
+    padding-bottom: 4px;
+  }
+
+  .schedule-month {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 400;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* Today line */
+  .today-line {
+    position: absolute;
+    top: 60px;
+    bottom: 0;
+    left: 280px;
+    width: 2px;
+    background: var(--red);
+    z-index: 5;
+  }
+
+  .today-line::before {
+    content: 'Today';
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    color: var(--red);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Dim overlay when panel is open */
+  .module-view.dimmed::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.03);
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  /* ===== SIDE PANEL ===== */
+  .side-panel {
+    width: 400px;
+    background: var(--white);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    box-shadow: -4px 0 20px rgba(0,0,0,0.06);
+    z-index: 20;
+    animation: slideIn 0.25s ease-out;
+  }
+
+  @keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  /* Panel Header */
+  .panel-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .panel-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .panel-header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .panel-module-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #e0f2fe;
+    color: #0284c7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .panel-module-icon svg { width: 16px; height: 16px; }
+
+  .panel-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .panel-subtitle {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .panel-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .panel-link {
+    font-size: 11px;
+    color: var(--primary);
+    font-weight: 500;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: background 0.15s;
+  }
+
+  .panel-link:hover { background: var(--primary-light); }
+
+  .panel-close {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .panel-close:hover { background: var(--border-light); color: var(--text); }
+  .panel-close svg { width: 18px; height: 18px; }
+
+  /* Score Summary */
+  .panel-score-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--amber-light);
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(245, 158, 11, 0.15);
+  }
+
+  .panel-score-ring {
+    width: 40px;
+    height: 40px;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .panel-score-ring svg {
+    width: 40px;
+    height: 40px;
+    transform: rotate(-90deg);
+  }
+
+  .panel-score-ring circle { fill: none; stroke-linecap: round; }
+  .panel-score-ring .bg { stroke: rgba(245,158,11,0.15); stroke-width: 3; }
+  .panel-score-ring .fill { stroke: var(--amber); stroke-width: 3; }
+
+  .panel-score-value {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--amber);
+  }
+
+  .panel-score-info {
+    flex: 1;
+  }
+
+  .panel-score-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .panel-score-meta {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .panel-score-change {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--green);
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .panel-score-change svg { width: 12px; height: 12px; }
+
+  .panel-run-btn {
+    padding: 7px 14px;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--primary);
+    background: var(--white);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+
+  .panel-run-btn:hover { background: var(--primary); color: white; }
+
+  /* Tabs */
+  .panel-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    padding: 0 20px;
+  }
+
+  .panel-tab {
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .panel-tab:hover { color: var(--text-secondary); }
+
+  .panel-tab.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    font-weight: 600;
+  }
+
+  .panel-tab svg { width: 15px; height: 15px; }
+
+  .tab-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 10px;
+    background: var(--red-bg);
+    color: var(--red);
+  }
+
+  /* ===== FINDINGS TAB ===== */
+  .panel-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 20px;
+  }
+
+  /* DCMA Scorecard Mini */
+  .scorecard-section {
+    margin-bottom: 20px;
+  }
+
+  .scorecard-section-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+
+  .scorecard-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-light);
+    cursor: pointer;
+    transition: background 0.1s;
+    margin: 0 -8px;
+    padding-left: 8px;
+    padding-right: 8px;
+    border-radius: 4px;
+  }
+
+  .scorecard-item:hover { background: var(--border-light); }
+  .scorecard-item:last-child { border-bottom: none; }
+
+  .scorecard-status {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .scorecard-status svg { width: 12px; height: 12px; }
+  .scorecard-status.pass { background: var(--green-light); color: var(--green); }
+  .scorecard-status.warn { background: var(--amber-light); color: var(--amber); }
+  .scorecard-status.fail { background: var(--red-light); color: var(--red); }
+
+  .scorecard-name {
+    flex: 1;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .scorecard-count {
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .scorecard-count.pass { color: var(--green); }
+  .scorecard-count.warn { color: var(--amber); }
+  .scorecard-count.fail { color: var(--red); }
+
+  .scorecard-expand {
+    width: 16px;
+    height: 16px;
+    color: var(--text-muted);
+  }
+
+  /* Summary bar */
+  .scorecard-bar {
+    display: flex;
+    height: 4px;
+    border-radius: 2px;
+    overflow: hidden;
+    gap: 2px;
+    margin-bottom: 12px;
+  }
+
+  .scorecard-bar > div { border-radius: 2px; }
+
+  /* ===== SUGGESTION CARDS ===== */
+  .suggestions-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    margin-top: 24px;
+  }
+
+  .suggestions-count {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .suggestions-batch-btn {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--primary);
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: var(--primary-light);
+    cursor: pointer;
+    border: none;
+    transition: background 0.15s;
+  }
+
+  .suggestions-batch-btn:hover { background: #d0ebfa; }
+
+  .suggestion-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+
+  .suggestion-card:hover { box-shadow: var(--shadow-sm); }
+
+  .suggestion-card.critical { border-left: 4px solid var(--red); }
+  .suggestion-card.recommended { border-left: 4px solid var(--amber); }
+  .suggestion-card.optional { border-left: 4px solid var(--blue); }
+
+  .suggestion-card.applied {
+    border-left-color: var(--green);
+    background: var(--green-light);
+  }
+
+  .suggestion-body {
+    padding: 14px;
+  }
+
+  .suggestion-severity {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 6px;
+  }
+
+  .suggestion-severity.critical { color: var(--red); }
+  .suggestion-severity.recommended { color: var(--amber); }
+  .suggestion-severity.optional { color: var(--blue); }
+
+  .suggestion-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .suggestion-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .suggestion-affected {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--primary);
+    padding: 3px 8px;
+    background: var(--primary-light);
+    border-radius: 4px;
+    cursor: pointer;
+    margin-bottom: 10px;
+  }
+
+  .suggestion-affected:hover { background: #d0ebfa; }
+  .suggestion-affected svg { width: 12px; height: 12px; }
+
+  /* Before/After */
+  .suggestion-diff {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .diff-before, .diff-after {
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .diff-before {
+    background: var(--red-light);
+    color: #991b1b;
+    border: 1px solid rgba(239,68,68,0.15);
+  }
+
+  .diff-after {
+    background: var(--green-light);
+    color: #166534;
+    border: 1px solid rgba(34,197,94,0.15);
+  }
+
+  .diff-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 4px;
+    opacity: 0.7;
+  }
+
+  /* Suggestion actions */
+  .suggestion-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-top: 1px solid var(--border-light);
+    background: var(--bg);
+  }
+
+  .suggestion-btn {
+    padding: 5px 12px;
+    border-radius: var(--radius-xs);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+  }
+
+  .suggestion-btn.apply {
+    background: var(--primary);
+    color: white;
+  }
+
+  .suggestion-btn.apply:hover { background: var(--primary-dark); }
+
+  .suggestion-btn.dismiss {
+    background: transparent;
+    color: var(--text-muted);
+    padding: 5px 8px;
+  }
+
+  .suggestion-btn.dismiss:hover { color: var(--text-secondary); }
+
+  .suggestion-btn.discuss {
+    background: transparent;
+    color: var(--primary);
+    padding: 5px 8px;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .suggestion-btn.discuss svg { width: 14px; height: 14px; }
+  .suggestion-btn.discuss:hover { background: var(--primary-light); }
+
+  /* Applied state */
+  .suggestion-applied-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-top: 1px solid rgba(34,197,94,0.15);
+    background: var(--green-light);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--green);
+  }
+
+  .suggestion-applied-status svg { width: 16px; height: 16px; }
+
+  .suggestion-points {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--green);
+    background: var(--green-bg);
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+
+  /* ===== ADVISOR TAB (Chat) ===== */
+  .chat-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 20px;
+  }
+
+  .chat-message {
+    margin-bottom: 16px;
+    display: flex;
+    gap: 10px;
+  }
+
+  .chat-message.ai { align-items: flex-start; }
+  .chat-message.user { flex-direction: row-reverse; }
+
+  .chat-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .chat-avatar.ai-avatar {
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+
+  .chat-avatar.user-avatar {
+    background: var(--text);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .chat-avatar svg { width: 16px; height: 16px; }
+
+  .chat-bubble-wrap { max-width: 85%; }
+
+  .chat-sender {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .chat-message.user .chat-sender { text-align: right; }
+
+  .chat-bubble {
+    padding: 10px 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    border-radius: 12px;
+  }
+
+  .chat-message.ai .chat-bubble {
+    background: var(--border-light);
+    color: var(--text);
+    border-bottom-left-radius: 4px;
+  }
+
+  .chat-message.user .chat-bubble {
+    background: var(--primary);
+    color: white;
+    border-bottom-right-radius: 4px;
+  }
+
+  .chat-bubble strong { font-weight: 600; }
+
+  /* Inline reference chips in chat */
+  .chat-ref {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 1px 7px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .chat-ref:hover { background: #d0ebfa; text-decoration: underline; }
+
+  /* Quick reply chips */
+  .chat-quick-replies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .quick-reply {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    background: var(--white);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .quick-reply:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  /* Action confirmation in chat */
+  .chat-action-card {
+    margin-top: 10px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+  }
+
+  .chat-action-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .chat-action-title svg { width: 14px; height: 14px; color: var(--primary); }
+
+  .chat-action-desc {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  .chat-action-btns {
+    display: flex;
+    gap: 6px;
+  }
+
+  .chat-action-btn {
+    padding: 5px 12px;
+    border-radius: var(--radius-xs);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--text-secondary);
+    transition: all 0.15s;
+  }
+
+  .chat-action-btn.primary {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+
+  .chat-action-btn:hover { opacity: 0.9; }
+
+  /* Typing indicator */
+  .typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 14px;
+    background: var(--border-light);
+    border-radius: 12px;
+    border-bottom-left-radius: 4px;
+    width: fit-content;
+  }
+
+  .typing-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    animation: typingBounce 1.4s infinite;
+  }
+
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes typingBounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-4px); opacity: 1; }
+  }
+
+  /* Chat Input */
+  .chat-input-area {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    background: var(--white);
+    flex-shrink: 0;
+  }
+
+  .chat-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 6px 6px 6px 16px;
+    transition: border-color 0.15s;
+  }
+
+  .chat-input-wrapper:focus-within { border-color: var(--primary); }
+
+  .chat-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--text);
+    background: transparent;
+  }
+
+  .chat-input::placeholder { color: var(--text-muted); }
+
+  .chat-send-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s;
+    flex-shrink: 0;
+  }
+
+  .chat-send-btn:hover { background: var(--primary-dark); }
+  .chat-send-btn svg { width: 16px; height: 16px; }
+
+  /* ===== TAB CONTENT SWITCHING ===== */
+  .tab-content { display: none; }
+  .tab-content.active { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+
+  /* ===== TAB SWITCHER JS ===== */
+  .panel-content { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+</style>
+</head>
+<body>
+
+<!-- WIREFRAME NAVIGATION -->
+<nav class="wf-nav">
+  <span class="wf-nav-label">Wireframes</span>
+  <a href="plan-health-hub.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Plan Health Hub
+  </a>
+  <a href="ai-side-panel.html" class="active">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="14" y="3" width="7" height="18" rx="1"/><path d="M3 8h7M3 12h5M3 16h7"/></svg>
+    Side Panel
+  </a>
+  <a href="scheduler-with-ai.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    Scheduler + AI
+  </a>
+  <div class="wf-nav-sep"></div>
+  <a href="review-flow.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+    Review Flow
+  </a>
+  <a href="first-time-experience.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+    FTE & Education
+  </a>
+</nav>
+
+<div class="layout">
+  <!-- Simulated Module View (Scheduler) -->
+  <div class="module-view dimmed">
+    <div class="module-toolbar">
+      <div class="toolbar-left">
+        <span class="toolbar-group-label">Group:</span>
+        <span class="toolbar-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="8.5" cy="7" r="4"/></svg>
+          User
+        </span>
+      </div>
+      <div class="toolbar-right">
+        <div class="toolbar-icon-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        </div>
+        <div class="toolbar-icon-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+
+        <!-- PLAN HEALTH BADGE -->
+        <div class="health-badge active" onclick="togglePanel()">
+          <svg class="health-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span class="health-badge-label">Plan Health:</span>
+          <span class="health-badge-score">74</span>
+          <svg class="health-badge-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+
+        <div class="toolbar-icon-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="module-content">
+      <div class="schedule-header">
+        <div class="schedule-week"><span class="schedule-month">Mar 2026</span>Week 10</div>
+        <div class="schedule-week"><span class="schedule-month">Apr 2026</span>Week 11</div>
+        <div class="schedule-week"><span class="schedule-month"></span>Week 12</div>
+        <div class="schedule-week"><span class="schedule-month"></span>Week 13</div>
+      </div>
+      <div class="schedule-grid"></div>
+      <div class="today-line"></div>
+    </div>
+  </div>
+
+  <!-- SIDE PANEL -->
+  <div class="side-panel">
+    <!-- Panel Header -->
+    <div class="panel-header">
+      <div class="panel-header-top">
+        <div class="panel-header-left">
+          <div class="panel-module-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </div>
+          <div>
+            <div class="panel-title">Scheduler Health Check</div>
+            <div class="panel-subtitle">Last reviewed 2 hours ago</div>
+          </div>
+        </div>
+        <div class="panel-header-actions">
+          <span class="panel-link">Open in Hub</span>
+          <button class="panel-close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Score Summary Bar -->
+      <div class="panel-score-bar">
+        <div class="panel-score-ring">
+          <svg viewBox="0 0 40 40">
+            <circle class="bg" cx="20" cy="20" r="16"/>
+            <circle class="fill" cx="20" cy="20" r="16" stroke-dasharray="100.5" stroke-dashoffset="26"/>
+          </svg>
+          <span class="panel-score-value">74</span>
+        </div>
+        <div class="panel-score-info">
+          <div class="panel-score-label">Schedule Score</div>
+          <div class="panel-score-meta">
+            <span class="panel-score-change">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+              +3 pts
+            </span>
+            5 issues found
+          </div>
+        </div>
+        <button class="panel-run-btn">Re-run</button>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="panel-tabs">
+      <div class="panel-tab active" onclick="switchTab('findings')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        Findings
+        <span class="tab-badge">5</span>
+      </div>
+      <div class="panel-tab" onclick="switchTab('advisor')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Plan Advisor
+      </div>
+    </div>
+
+    <!-- Panel Content -->
+    <div class="panel-content">
+
+      <!-- ===== FINDINGS TAB ===== -->
+      <div class="tab-content active" id="findings-tab">
+        <div class="panel-body">
+          <!-- Summary Bar -->
+          <div class="scorecard-bar">
+            <div style="flex: 8; background: var(--green); border-radius: 2px;"></div>
+            <div style="flex: 3; background: var(--amber); border-radius: 2px;"></div>
+            <div style="flex: 2; background: var(--red); border-radius: 2px;"></div>
+          </div>
+
+          <div class="scorecard-section">
+            <div class="scorecard-section-title">DCMA Criteria Results</div>
+
+            <div class="scorecard-item">
+              <div class="scorecard-status pass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="scorecard-name">Logic — Predecessors</div>
+              <div class="scorecard-count pass">Pass</div>
+            </div>
+
+            <div class="scorecard-item">
+              <div class="scorecard-status fail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+              <div class="scorecard-name">Logic — Successors</div>
+              <div class="scorecard-count fail">6 activities</div>
+              <svg class="scorecard-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+
+            <div class="scorecard-item">
+              <div class="scorecard-status pass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="scorecard-name">Relationship Types</div>
+              <div class="scorecard-count pass">Pass</div>
+            </div>
+
+            <div class="scorecard-item">
+              <div class="scorecard-status warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+              <div class="scorecard-name">Hard Constraints</div>
+              <div class="scorecard-count warn">3 found</div>
+              <svg class="scorecard-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+
+            <div class="scorecard-item">
+              <div class="scorecard-status pass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="scorecard-name">High Float</div>
+              <div class="scorecard-count pass">Pass</div>
+            </div>
+
+            <div class="scorecard-item">
+              <div class="scorecard-status fail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+              <div class="scorecard-name">Negative Float</div>
+              <div class="scorecard-count fail">2 paths</div>
+              <svg class="scorecard-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+
+            <div class="scorecard-item">
+              <div class="scorecard-status warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+              <div class="scorecard-name">High Duration</div>
+              <div class="scorecard-count warn">2 activities</div>
+              <svg class="scorecard-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+
+            <div class="scorecard-item">
+              <div class="scorecard-status pass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="scorecard-name">Critical Path Test</div>
+              <div class="scorecard-count pass">Pass</div>
+            </div>
+
+            <div class="scorecard-item">
+              <div class="scorecard-status pass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="scorecard-name">Baseline</div>
+              <div class="scorecard-count pass">Pass</div>
+            </div>
+          </div>
+
+          <!-- Suggestions -->
+          <div class="suggestions-header">
+            <div class="scorecard-section-title" style="margin-bottom: 0;">Suggestions</div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span class="suggestions-count">5 total (2 critical)</span>
+              <button class="suggestions-batch-btn">Apply All Critical</button>
+            </div>
+          </div>
+
+          <!-- Critical Suggestion -->
+          <div class="suggestion-card critical">
+            <div class="suggestion-body">
+              <div class="suggestion-severity critical">Critical</div>
+              <div class="suggestion-title">Add successor to "Pour Foundation B3"</div>
+              <div class="suggestion-desc">This activity has no successor, creating a dangling end in your schedule logic. The critical path cannot flow through it.</div>
+              <div class="suggestion-affected">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                Activity: Pour Foundation B3
+              </div>
+              <div class="suggestion-diff">
+                <div class="diff-before">
+                  <div class="diff-label">Before</div>
+                  Pour Foundation B3<br>
+                  Successors: <strong>None</strong>
+                </div>
+                <div class="diff-after">
+                  <div class="diff-label">After</div>
+                  Pour Foundation B3<br>
+                  Successors: <strong>Cure Foundation B3 (FS)</strong>
+                </div>
+              </div>
+            </div>
+            <div class="suggestion-actions">
+              <button class="suggestion-btn apply">Apply</button>
+              <button class="suggestion-btn dismiss">Dismiss</button>
+              <button class="suggestion-btn discuss">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                Discuss
+              </button>
+            </div>
+          </div>
+
+          <!-- Applied Suggestion -->
+          <div class="suggestion-card applied">
+            <div class="suggestion-body">
+              <div class="suggestion-severity" style="color: var(--green);">Applied</div>
+              <div class="suggestion-title">Link "Excavation Area C" to "Backfill Area C"</div>
+              <div class="suggestion-desc">Finish-to-Start relationship added to close logic gap in Area C sequence.</div>
+            </div>
+            <div class="suggestion-applied-status">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Applied successfully
+              <span class="suggestion-points">+2 pts</span>
+            </div>
+          </div>
+
+          <!-- Recommended Suggestion -->
+          <div class="suggestion-card recommended">
+            <div class="suggestion-body">
+              <div class="suggestion-severity recommended">Recommended</div>
+              <div class="suggestion-title">Remove hard constraint on "Steel Delivery"</div>
+              <div class="suggestion-desc">This Must-Start-On constraint limits scheduling flexibility. Consider using a Start-No-Earlier-Than instead.</div>
+            </div>
+            <div class="suggestion-actions">
+              <button class="suggestion-btn apply">Apply</button>
+              <button class="suggestion-btn dismiss">Dismiss</button>
+              <button class="suggestion-btn discuss">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                Discuss
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== ADVISOR TAB (Chat) ===== -->
+      <div class="tab-content" id="advisor-tab">
+        <div class="chat-container">
+          <div class="chat-messages">
+
+            <!-- AI Welcome -->
+            <div class="chat-message ai">
+              <div class="chat-avatar ai-avatar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div class="chat-bubble-wrap">
+                <div class="chat-sender">Plan Advisor</div>
+                <div class="chat-bubble">
+                  I've reviewed your Scheduler CPM and found <strong>5 issues</strong> affecting your score of <strong>74/100</strong>. The most impactful are <strong>6 activities without successors</strong> and <strong>2 negative float paths</strong>.
+                  <br><br>
+                  What would you like to focus on?
+                </div>
+                <div class="chat-quick-replies">
+                  <div class="quick-reply">Explain the negative float</div>
+                  <div class="quick-reply">Fix all successor issues</div>
+                  <div class="quick-reply">What should I fix first?</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- User Message -->
+            <div class="chat-message user">
+              <div class="chat-avatar user-avatar">VP</div>
+              <div class="chat-bubble-wrap">
+                <div class="chat-sender">You</div>
+                <div class="chat-bubble">What should I fix first?</div>
+              </div>
+            </div>
+
+            <!-- AI Response with references -->
+            <div class="chat-message ai">
+              <div class="chat-avatar ai-avatar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div class="chat-bubble-wrap">
+                <div class="chat-sender">Plan Advisor</div>
+                <div class="chat-bubble">
+                  Start with the <strong>negative float paths</strong> — they indicate your schedule can't meet its deadline constraints. Two paths are affected:
+                  <br><br>
+                  1. <span class="chat-ref">Foundation Phase B → Structural Steel B</span> has <strong>-3 days</strong> float
+                  <br>
+                  2. <span class="chat-ref">MEP Rough-in C → Inspection C</span> has <strong>-1 day</strong> float
+                  <br><br>
+                  For Path 1, I recommend adjusting the lag on the FS relationship or extending the milestone date. Want me to suggest a specific fix?
+                </div>
+
+                <!-- Action Card -->
+                <div class="chat-action-card">
+                  <div class="chat-action-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+                    Suggested Fix
+                  </div>
+                  <div class="chat-action-desc">
+                    Adjust "Structural Steel B" start date from Apr 7 to Apr 10, resolving the -3 day float on Foundation Phase B path.
+                  </div>
+                  <div class="chat-action-btns">
+                    <button class="chat-action-btn primary">Apply Fix</button>
+                    <button class="chat-action-btn">Show Impact</button>
+                    <button class="chat-action-btn">Skip</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- User message -->
+            <div class="chat-message user">
+              <div class="chat-avatar user-avatar">VP</div>
+              <div class="chat-bubble-wrap">
+                <div class="chat-sender">You</div>
+                <div class="chat-bubble">Show me the impact first</div>
+              </div>
+            </div>
+
+            <!-- AI typing -->
+            <div class="chat-message ai">
+              <div class="chat-avatar ai-avatar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div class="chat-bubble-wrap">
+                <div class="chat-sender">Plan Advisor</div>
+                <div class="typing-indicator">
+                  <div class="typing-dot"></div>
+                  <div class="typing-dot"></div>
+                  <div class="typing-dot"></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Input -->
+          <div class="chat-input-area">
+            <div class="chat-input-wrapper">
+              <input type="text" class="chat-input" placeholder="Ask about your schedule...">
+              <button class="chat-send-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  function switchTab(tab) {
+    // Update tab active state
+    document.querySelectorAll('.panel-tab').forEach(t => t.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+
+    // Show/hide tab content
+    document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+    document.getElementById(tab + '-tab').classList.add('active');
+  }
+</script>
+
+</body>
+</html>
